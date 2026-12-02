@@ -45,7 +45,7 @@ public sealed class FramePreview(Transcoder engine)
             + ",zscale=primaries=bt709:transfer=iec61966-2-1:matrix=gbr:range=full,format=gbrp16le,format=rgb24";
         filter += pixels
             ? FormattableString.Invariant($",scale={Width}:{Height}:force_original_aspect_ratio=decrease:force_divisible_by=2:reset_sar=1,pad={Width}:{Height}:(ow-iw)/2:(oh-ih)/2,format=bgra")
-            : SrgbImage.DropInputProfile;
+            : SrgbImage.GenerateProfile;
         arguments.AddRange(["-map", "0:" + source.Video.Text("index"), "-an", "-sn", "-dn", "-map_metadata", "-1", "-vf", filter,
             "-frames:v", count.ToString(System.Globalization.CultureInfo.InvariantCulture), "-fps_mode", "passthrough"]);
         arguments.AddRange(pixels
@@ -63,13 +63,20 @@ public sealed class FramePreview(Transcoder engine)
             var result = await ProcessRunner.CaptureBinaryAsync(tools.Ffmpeg, arguments, cancellation,
                 maximumBytes: pixels ? PixelBytes * count : 8 * 1024 * 1024,
                 directory: scratch?.FullName ?? engine.Assets).ConfigureAwait(false);
+            bool tagImage = !pixels && SrgbImage.ShouldRetry(result.ExitCode, result.Error);
+            if (tagImage)
+            {
+                arguments[arguments.IndexOf("-vf") + 1] = filter.Replace(SrgbImage.GenerateProfile, SrgbImage.DropInputProfile, StringComparison.Ordinal);
+                result = await ProcessRunner.CaptureBinaryAsync(tools.Ffmpeg, arguments, cancellation,
+                    maximumBytes: 8 * 1024 * 1024, directory: scratch?.FullName ?? engine.Assets).ConfigureAwait(false);
+            }
             bool complete = pixels ? result.Output.Length == PixelBytes * count
                 : result.Output.AsSpan().StartsWith((ReadOnlySpan<byte>)[137, 80, 78, 71, 13, 10, 26, 10]);
             if (result.ExitCode != 0 || !complete)
             {
                 throw new InvalidDataException("图片提取失败：" + result.Error);
             }
-            return pixels ? result.Output : SrgbImage.TagPng(result.Output);
+            return tagImage ? SrgbImage.TagPng(result.Output) : result.Output;
         }
         catch (NativeCleanupException)
         {

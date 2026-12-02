@@ -1,3 +1,4 @@
+using System.Buffers.Binary;
 using System.Diagnostics;
 using System.Text;
 using LumaRecode.Native;
@@ -94,16 +95,43 @@ internal static class HostIntegrationChecks
         if (!hdr)
         {
             var preview = await new FramePreview(engine).RenderAsync(tools, media, timeline, new(Format: "png"));
-            check(preview.Length >= 46 && preview.AsSpan(37, 4).SequenceEqual("sRGB"u8), "Production viewport preview is missing sRGB signaling.");
+            check(HasPngColorProfile(preview), "Production viewport preview is missing sRGB signaling.");
             string image = Path.ChangeExtension(destination, ".png");
             var photo = await new FrameExporter(engine).ExportAsync(tools, media, new(Format: "png"), image, (_, _) => { });
             check(photo.Width > 0 && photo.Height > 0 && File.Exists(image), "Production still-image export failed.");
             byte[] png = await File.ReadAllBytesAsync(image);
-            check(png.Length >= 46 && png.AsSpan(37, 4).SequenceEqual("sRGB"u8), "SDR PNG missing sRGB signaling.");
+            check(HasPngColorProfile(png), "SDR PNG missing sRGB signaling.");
             string jpeg = Path.ChangeExtension(destination, ".jpg");
             await new FrameExporter(engine).ExportAsync(tools, media, new(Format: "sdr"), jpeg, (_, _) => { });
             check((await File.ReadAllBytesAsync(jpeg)).AsSpan().IndexOf("ICC_PROFILE\0"u8) >= 0, "SDR JPEG missing sRGB ICC profile.");
         }
         return true;
+    }
+
+    private static bool HasPngColorProfile(ReadOnlySpan<byte> png)
+    {
+        if (!png.StartsWith((ReadOnlySpan<byte>)[137, 80, 78, 71, 13, 10, 26, 10]))
+        {
+            return false;
+        }
+        for (var chunk = png[8..]; chunk.Length >= 12;)
+        {
+            uint size = BinaryPrimitives.ReadUInt32BigEndian(chunk);
+            if (size > chunk.Length - 12)
+            {
+                return false;
+            }
+            var type = chunk.Slice(4, 4);
+            if (type.SequenceEqual("sRGB"u8) || type.SequenceEqual("iCCP"u8))
+            {
+                return true;
+            }
+            if (type.SequenceEqual("IDAT"u8))
+            {
+                return false;
+            }
+            chunk = chunk[(12 + (int)size)..];
+        }
+        return false;
     }
 }

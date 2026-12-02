@@ -9,6 +9,7 @@ GUIDE_START = "<!-- release-downloads:start -->"
 GUIDE_END = "<!-- release-downloads:end -->"
 GUIDE_BLOCK = re.compile(rf"^{GUIDE_START}\n.*?^{GUIDE_END}\n*", re.MULTILINE | re.DOTALL)
 MICROSOFT_STORE_URL = "https://apps.microsoft.com/detail/9N71VF8GJT6F"
+MICROSOFT_STORE_BADGE = "https://get.microsoft.com/images/en-us%20light.svg"
 
 
 def download_guide(version, repository_url, assets):
@@ -51,13 +52,20 @@ def download_guide(version, repository_url, assets):
     standard_dmg = link("Standard DMG", "LumaRecode-macOS-arm64.dmg", show_size=True)
     guide_url = f"{repository_url}/blob/{tag}/docs/dependencies.md"
     checksums = link("SHA256SUMS.txt", "SHA256SUMS.txt")
+
+    def windows_source(arch):
+        filename = f"LumaRecode-Windows-{arch}-FFmpeg-Sources.zip"
+        if sizes.get(filename):
+            return link("FFmpeg 源码 / Source", filename)
+        return f"[FFmpeg 源码 / Source]({repository_url}/blob/{tag}/docs/windows-ffmpeg-sources.md#{arch})"
+
     sdk_rows = "\n".join(
-        f"| {label} | {link('FFmpeg 源码 / Source', source)} | {link('SDK ZIP', sdk)} |"
-        for label, source, sdk in (
-            ("Windows x64", "LumaRecode-Windows-x64-FFmpeg-Sources.zip", "LumaRecode-SDK-Windows-x64.zip"),
-            ("Windows ARM64", "LumaRecode-Windows-arm64-FFmpeg-Sources.zip", "LumaRecode-SDK-Windows-arm64.zip"),
-            ("macOS ARM64", "LumaRecode-macOS-FFmpeg-Full-Sources.tar.gz", "LumaRecode-SDK-macOS-arm64.zip"),
-        )
+        [
+            f"| Windows {label} | {windows_source(arch)} | {link('SDK ZIP', f'LumaRecode-SDK-Windows-{arch}.zip')} |"
+            for arch, label in platforms
+        ]
+        + [f"| macOS ARM64 | {link('FFmpeg 源码 / Source', 'LumaRecode-macOS-FFmpeg-Full-Sources.tar.gz')} | "
+           f"{link('SDK ZIP', 'LumaRecode-SDK-macOS-arm64.zip')} |"]
     )
 
     return f"""{GUIDE_START}
@@ -65,9 +73,10 @@ def download_guide(version, repository_url, assets):
 
 ### Windows 11
 
-[**Microsoft Store（x64 / ARM64）**]({MICROSOFT_STORE_URL}) · 商店版是由 Microsoft 签名的 MSIX，安装与更新由商店处理。
-
-[**Microsoft Store (x64 / ARM64)**]({MICROSOFT_STORE_URL}) · Microsoft signs the Store-distributed MSIX. The Store handles installation and updates.
+| Microsoft Store · Windows 11 x64 / ARM64 |
+| --- |
+| [![从 Microsoft Store 获取 / Get it from Microsoft Store]({MICROSOFT_STORE_BADGE})]({MICROSOFT_STORE_URL}) |
+| 由 Microsoft 签名的 MSIX。商店负责安装和自动更新。<br>Microsoft-signed MSIX with installation and automatic updates through the Store. |
 
 **GitHub 手动下载。** 下表都是内置 FFmpeg 的 Native AOT 版。MSI 安装到当前用户，ZIP 解压后运行 `LumaRecode.exe`，单文件 EXE 首次运行时会解包。
 

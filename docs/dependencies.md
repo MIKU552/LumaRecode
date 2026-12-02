@@ -53,7 +53,7 @@ $tools = ./tools/Stage-WindowsFfmpeg.ps1 -Target X64
 
 生成文件在 `dist/windows/`。WiX 用于生成 MSI，打包脚本从工具清单还原。打包内置工具需要匹配架构的 `bin/ffmpeg.exe`、`bin/ffprobe.exe` 和 `BUILDINFO.txt`。发布含 FFmpeg 的包时，应同时提供该版本对应的源码和库的许可。[FFmpeg 许可](https://ffmpeg.org/legal.html)
 
-GitHub 正式版的 Windows EXE、ZIP 和 MSI 均提供内置或外置 FFmpeg。内置版使用 MSYS2 的 FFmpeg，包含 `zscale`、`lut3d` 和 `libplacebo`。应用包内含可执行工具、依赖、许可证和构建信息。各架构对应的源码和签名可在[同版本 Release](https://github.com/MIKU552/LumaRecode/releases) 的附件中单独下载。选择外置版时，安装具备这些滤镜的 FFmpeg，在工具路径面板检测或指定程序。
+GitHub 正式版的 Windows EXE、ZIP 和 MSI 均提供内置或外置 FFmpeg。内置版和 Microsoft Store 版在 x64 使用 BtbN，在 ARM64 使用 tordona，两者均包含 `zscale`、`lut3d`、`libplacebo` 和 `iccgen`。包内保留运行库、上游许可证和构建信息，版本和源码入口见 [Windows FFmpeg 源码说明](windows-ffmpeg-sources.md)。选择外置版时，可在工具路径面板检测或指定兼容的 FFmpeg 和 ffprobe。
 
 外置 .NET 版启动时由 .NET 宿主查找匹配架构的运行时。桌面启动遇到缺失时，弹窗可打开微软下载页。终端自动化可设置 `DOTNET_DISABLE_GUI_ERRORS=1`，通过退出码、标准错误和下载链接处理缺失的运行时。安装对应 x64 或 ARM64 的 **.NET 11 Runtime** 后重新启动。[微软官方下载](https://dotnet.microsoft.com/download/dotnet/11.0)
 
@@ -152,7 +152,7 @@ $tools = ./tools/Stage-WindowsFfmpeg.ps1 -Target X64
 
 Packages appear in `dist/windows/`. The packaging script restores WiX from the tool manifest. Bundling FFmpeg requires an architecture-matched `bin/ffmpeg.exe` and `bin/ffprobe.exe`, plus a `BUILDINFO.txt`. For public distribution, provide the corresponding source and library license texts for the exact binaries. [FFmpeg licensing](https://ffmpeg.org/legal.html)
 
-GitHub releases offer each Windows EXE, ZIP, and MSI with or without FFmpeg. Bundled editions use MSYS2 FFmpeg with `zscale`, `lut3d`, and `libplacebo`. The application packages contain the executables, dependencies, license texts and build information. The corresponding source and signatures for each architecture are separate assets on the [same version's release page](https://github.com/MIKU552/LumaRecode/releases). For an external edition, install an FFmpeg build with those filters and use the tool path panel to detect or specify it.
+GitHub releases offer each Windows EXE, ZIP, and MSI with or without FFmpeg. Bundled editions and the Microsoft Store package use BtbN on x64 and tordona on ARM64, with `zscale`, `lut3d`, `libplacebo`, and `iccgen` on both. The packages retain the runtime libraries, upstream license texts, and build information. See the [Windows FFmpeg source guide](windows-ffmpeg-sources.md) for the exact versions and source references. For an external edition, use the tool path panel to detect or select compatible FFmpeg and ffprobe executables.
 
 The framework-dependent edition uses the .NET app host to locate a runtime for the executable's architecture. If it is missing on a desktop launch, the dialog offers a Microsoft download link. Set `DOTNET_DISABLE_GUI_ERRORS=1` for unattended command-line use and handle the nonzero exit code, diagnostic, and download link on standard error. Install the **.NET 11 Runtime** for x64 or ARM64 as appropriate, then relaunch. [Microsoft downloads](https://dotnet.microsoft.com/download/dotnet/11.0)
 

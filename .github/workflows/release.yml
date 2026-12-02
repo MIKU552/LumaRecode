@@ -154,8 +154,6 @@ jobs:
               for suffix in (".exe", ".msi", "-portable.zip")
           }
           expected.update({
-              "LumaRecode-Windows-x64-FFmpeg-Sources.zip",
-              "LumaRecode-Windows-arm64-FFmpeg-Sources.zip",
               "LumaRecode-macOS-arm64.dmg",
               "LumaRecode-macOS-arm64-FFmpeg-Full.dmg",
               "LumaRecode-macOS-FFmpeg-Full-Sources.tar.gz",
@@ -163,6 +161,8 @@ jobs:
               "LumaRecode-SDK-Windows-arm64.zip",
               "LumaRecode-SDK-macOS-arm64.zip",
           })
+          if Path("tools/stage_windows_ffmpeg.py").is_file():
+              expected.update(f"LumaRecode-Windows-{arch}-FFmpeg-Sources.zip" for arch in ("x64", "arm64"))
           checksums = distribution / "SHA256SUMS.txt"
           names = [line.split("  ", 1)[1] for line in checksums.read_text().splitlines()]
           assert len(names) == len(expected) and set(names) == expected, "Incomplete release checksums"

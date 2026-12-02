@@ -4,6 +4,12 @@
 
 ## 简体中文
 
+### 5.0.4
+
+- 修复 OBS 录制的 BT.2020 PQ 视频在转成 HDR 时因片源的静态元数据不一致而导出失败的问题。
+- Windows 内置 FFmpeg 更新为 9.1 系列。x64 使用 BtbN GPL Shared，ARM64 使用 tordona Full Shared。
+- SDR 图片导出和预览优先通过 FFmpeg 生成 ICC 配置。遇到 `iccgen` 不可用或出错时，自动重试并由应用写入 sRGB 色彩标记。
+
 ### 5.0.3
 
 - 改善 Windows 启动。图形界面启动时隐藏后台控制台，先显示与主题匹配的启动图标，等主界面画好后平滑淡出，避免首帧闪黑。
@@ -318,6 +324,12 @@
 - 支持素材自动识别与三组色彩转换。
 
 ## English
+
+### 5.0.4
+
+- Fixed HDR export failures for OBS BT.2020 PQ recordings with inconsistent static HDR metadata.
+- Updated bundled Windows FFmpeg to the 9.1 series, with BtbN GPL Shared for x64 and tordona Full Shared for ARM64.
+- SDR stills and previews use FFmpeg to generate an ICC profile. If `iccgen` is unavailable or fails, LumaRecode retries and writes sRGB color information itself.
 
 ### 5.0.3
 

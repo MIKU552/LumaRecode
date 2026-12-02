@@ -5,7 +5,11 @@ namespace VideoConverter.Core;
 /// <summary>Tags SDR pixels that the frame filter has already converted to sRGB.</summary>
 internal static class SrgbImage
 {
+    internal const string GenerateProfile = ",iccgen=color_primaries=bt709:color_trc=iec61966-2-1:force=1";
     internal const string DropInputProfile = ",sidedata=delete:type=ICC_PROFILE";
+
+    internal static bool ShouldRetry(int exitCode, string diagnostic) =>
+        exitCode != 0 && diagnostic.Contains("iccgen", StringComparison.OrdinalIgnoreCase);
 
     private const int PngHeaderLength = 33; // PNG signature and IHDR chunk.
     private static readonly byte[] pngHeader = [137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82];

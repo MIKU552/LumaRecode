@@ -204,7 +204,7 @@ public sealed class FrameExporter(Transcoder engine)
         if (sdr)
         {
             filter += ",zscale=primaries=bt709:transfer=iec61966-2-1:matrix=gbr:range=full,format=gbrp16le,format=" + (options.Format == "png" && OutputPolicy.SourceDepth(source) > 8 ? "rgb48be" : "rgb24")
-                + SrgbImage.DropInputProfile;
+                + SrgbImage.GenerateProfile;
             destination = Path.Combine(directory, options.Format == "png" ? "frame.png" : "frame.jpg");
             encoding.AddRange(options.Format == "png" ? ["-c:v", "png"] : ["-c:v", "mjpeg", "-q:v", Math.Clamp((101 - options.Quality) / 3 + 1, 1, 31).ToString(CultureInfo.InvariantCulture), "-pix_fmt", "yuvj444p"]);
         }
@@ -225,10 +225,18 @@ public sealed class FrameExporter(Transcoder engine)
         arguments.AddRange(["-map", "0:" + source.Video.Text("index"), "-an", "-sn", "-dn", "-map_metadata", "-1", "-vf", filter, "-frames:v", "1", "-fps_mode", "passthrough"]);
         arguments.AddRange(encoding);
         arguments.Add(destination);
-        var result = await ProcessRunner.CaptureAsync(tools.Ffmpeg, arguments.Skip(1), cancellation, 3600,
-            source.Raw is not null ? directory : engine.Assets).ConfigureAwait(false);
+        var workingDirectory = source.Raw is not null ? directory : engine.Assets;
+        var result = await ProcessRunner.CaptureAsync(tools.Ffmpeg, arguments.Skip(1), cancellation, 3600, workingDirectory).ConfigureAwait(false);
+        bool tagImage = sdr && SrgbImage.ShouldRetry(result.ExitCode, result.Error);
+        if (tagImage)
+        {
+            cancellation.ThrowIfCancellationRequested();
+            File.Delete(destination);
+            arguments[arguments.IndexOf("-vf") + 1] = filter.Replace(SrgbImage.GenerateProfile, SrgbImage.DropInputProfile, StringComparison.Ordinal);
+            result = await ProcessRunner.CaptureAsync(tools.Ffmpeg, arguments.Skip(1), cancellation, 3600, workingDirectory).ConfigureAwait(false);
+        }
         Require(result.ExitCode == 0 && File.Exists(destination), "图片提取失败：" + result.Error.Trim());
-        if (sdr)
+        if (tagImage)
         {
             string tagged = Path.Combine(directory, "frame-srgb" + options.Suffix);
             await SrgbImage.TagFileAsync(destination, tagged, options.Format == "png", cancellation).ConfigureAwait(false);
