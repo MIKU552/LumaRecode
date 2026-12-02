@@ -245,6 +245,9 @@ figcaption { margin-top: .65rem; text-align: center; font-size: .8rem; }
 .download-platforms dt { color: var(--accent); font-weight: 600; }
 .download-platforms dd { margin: .15rem 0 0; color: var(--muted); }
 .footer { border-top: 1px solid var(--line); }
+.footer nav { align-items: center; }
+.footer nav .analytics-settings { text-decoration: none; }
+.footer nav .analytics-settings:is(:hover, :active) { color: var(--text); text-decoration: underline; }
 .policy { max-width: 780px; padding-block: 3rem; }
 .policy section + section { margin-top: 3.5rem; }
 .policy h1 { font-size: clamp(2rem, 5vw, 3rem); }
