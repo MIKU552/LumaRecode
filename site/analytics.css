@@ -62,46 +62,12 @@
   margin: .125rem 0 .35rem;
 }
 
-.cookie-details {
-  color: var(--cookie-muted);
-  font-size: .82rem;
-}
-
-.cookie-details summary {
-  display: flex;
+.cookie-panel .cookie-privacy {
+  display: inline-flex;
   align-items: center;
-  gap: .45rem;
-  width: fit-content;
   min-height: 28px;
-  border-radius: .25rem;
   color: var(--cookie-accent);
-  cursor: pointer;
-  list-style: none;
-}
-
-.cookie-details summary::-webkit-details-marker {
-  display: none;
-}
-
-.cookie-details summary::after {
-  content: "";
-  width: .4rem;
-  height: .4rem;
-  border: solid currentColor;
-  border-width: 0 1px 1px 0;
-  transform: translateY(-.12rem) rotate(45deg);
-}
-
-.cookie-details[open] summary::after {
-  transform: translateY(.1rem) rotate(225deg);
-}
-
-.cookie-details p {
-  margin: 0 0 .25rem;
-}
-
-.cookie-panel a {
-  color: var(--cookie-accent);
+  font-size: .82rem;
   text-decoration: underline;
   text-underline-offset: .2em;
 }
@@ -172,6 +138,6 @@
 }
 
 .analytics-settings,
-.cookie-panel :is(a, button, summary) {
+.cookie-panel :is(a, button) {
   -webkit-tap-highlight-color: transparent;
 }

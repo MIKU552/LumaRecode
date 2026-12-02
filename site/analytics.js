@@ -16,8 +16,6 @@
     en: {
       settings: "Cookie settings",
       summary: "Allow Google Analytics to measure visits and how the site is used. You can change your choice here at any time.",
-      detailsLabel: "Analytics details",
-      details: "Cloudflare Web Analytics measures traffic and performance without analytics cookies.",
       privacy: "Google’s data use",
       allow: "Allow analytics",
       deny: "Decline analytics",
@@ -26,8 +24,6 @@
     zh: {
       settings: "Cookie 设置",
       summary: "允许 Google Analytics 统计访问和页面使用情况。你可以随时在这里更改选择。",
-      detailsLabel: "统计详情",
-      details: "Cloudflare Web Analytics 提供访问量和网页性能统计，无需使用统计 Cookie。",
       privacy: "Google 如何使用数据",
       allow: "允许统计",
       deny: "拒绝统计",
@@ -36,8 +32,6 @@
     ja: {
       settings: "Cookie の設定",
       summary: "Google Analytics によるアクセス数とサイトの利用状況の測定を許可できます。設定はいつでも変更できます。",
-      detailsLabel: "アクセス解析の詳細",
-      details: "Cloudflare Web Analytics は、アクセス数とページのパフォーマンスの測定に解析用 Cookie を使用しません。",
       privacy: "Google によるデータの利用",
       allow: "解析を許可",
       deny: "解析を拒否",
@@ -46,8 +40,6 @@
     es: {
       settings: "Preferencias de cookies",
       summary: "Permite que Google Analytics mida las visitas y el uso del sitio. Puedes cambiar tu elección aquí en cualquier momento.",
-      detailsLabel: "Detalles del análisis",
-      details: "Cloudflare Web Analytics mide el tráfico y el rendimiento sin cookies de analítica.",
       privacy: "Uso de datos por Google",
       allow: "Permitir análisis",
       deny: "Rechazar análisis",
@@ -73,10 +65,7 @@
       <button class="cookie-close" type="button">×</button>
     </div>
     <p class="cookie-summary"></p>
-    <details class="cookie-details">
-      <summary></summary>
-      <p><span></span> <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer"></a></p>
-    </details>
+    <a class="cookie-privacy" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer"></a>
     <div class="cookie-actions">
       <button type="button" data-cookie-choice="deny"></button>
       <button type="button" data-cookie-choice="allow"></button>
@@ -95,9 +84,7 @@
     panel.lang = lang || "en";
     panel.querySelector("h2").textContent = copy.settings;
     panel.querySelector(".cookie-summary").textContent = copy.summary;
-    panel.querySelector(".cookie-details summary").textContent = copy.detailsLabel;
-    panel.querySelector(".cookie-details span").textContent = copy.details;
-    panel.querySelector(".cookie-details a").textContent = copy.privacy;
+    panel.querySelector(".cookie-privacy").textContent = copy.privacy;
     allow.textContent = copy.allow;
     decline.textContent = copy.deny;
     close.setAttribute("aria-label", copy.close);
