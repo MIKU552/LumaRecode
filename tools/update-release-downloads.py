@@ -8,6 +8,7 @@ import sys
 GUIDE_START = "<!-- release-downloads:start -->"
 GUIDE_END = "<!-- release-downloads:end -->"
 GUIDE_BLOCK = re.compile(rf"^{GUIDE_START}\n.*?^{GUIDE_END}\n*", re.MULTILINE | re.DOTALL)
+MICROSOFT_STORE_URL = "https://apps.microsoft.com/detail/9N71VF8GJT6F"
 
 
 def download_guide(version, repository_url, assets):
@@ -64,9 +65,13 @@ def download_guide(version, repository_url, assets):
 
 ### Windows 11
 
-**推荐选 MSI。** 下表都是内置 FFmpeg 的 Native AOT 版。MSI 安装到当前用户，ZIP 解压后运行 `LumaRecode.exe`，单文件 EXE 首次运行时会解包。
+[**Microsoft Store（x64 / ARM64）**]({MICROSOFT_STORE_URL}) · 商店版是由 Microsoft 签名的 MSIX，安装与更新由商店处理。
 
-**Start with the MSI.** All three formats below bundle FFmpeg and use Native AOT. The MSI installs for your account. For the portable ZIP, extract it and open `LumaRecode.exe`. The single EXE unpacks on first launch.
+[**Microsoft Store (x64 / ARM64)**]({MICROSOFT_STORE_URL}) · Microsoft signs the Store-distributed MSIX. The Store handles installation and updates.
+
+**GitHub 手动下载。** 下表都是内置 FFmpeg 的 Native AOT 版。MSI 安装到当前用户，ZIP 解压后运行 `LumaRecode.exe`，单文件 EXE 首次运行时会解包。
+
+**Manual download from GitHub.** All three formats below bundle FFmpeg and use Native AOT. The MSI installs for your account. For the portable ZIP, extract it and open `LumaRecode.exe`. The single EXE unpacks on first launch.
 
 | 平台 / Platform | 安装包 / Installer | 便携包 / Portable | 单文件 / Single file |
 | --- | --- | --- | --- |

@@ -15,6 +15,11 @@ LumaRecode は Windows と macOS 向けの動画ツールです。動画の圧�
   </picture>
 </a>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../site/assets/windows-conversion-ja.webp" />
+  <img src="../../site/assets/windows-conversion-ja-light.webp" alt="Windows 版 LumaRecode の動画変換画面" width="900" />
+</picture>
+
 ## 機能
 
 | | Windows 11 · x64 / ARM64 | macOS 27+ · Apple シリコン |
@@ -36,6 +41,11 @@ LumaRecode は Windows と macOS 向けの動画ツールです。動画の圧�
 外部の FFmpeg を使う版は PATH を検索します。macOS では Homebrew も検索します。アプリで `ffmpeg` と `ffprobe` の場所を指定することもできます。Log 変換には `zscale` と `lut3d`、HDR から SDR への変換や一部の Dolby Vision 素材には `libplacebo` と Vulkan を使います。
 
 ## プレビュー・トリミング・静止画
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../site/assets/windows-photos-ja.webp" />
+  <img src="../../site/assets/windows-photos-ja-light.webp" alt="Windows 版 LumaRecode の静止画とモーションフォトの画面" width="900" />
+</picture>
 
 1. 動画を開き、クイック共有またはソフトウェアアーカイブを選んで、出力形式と色の設定を確認します。
 2. タイムラインで再生やコマ送りを行い、開始と終了のフレームを指定します。動画全体を書き出すこともできます。

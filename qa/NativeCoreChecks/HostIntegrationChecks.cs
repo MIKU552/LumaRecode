@@ -93,17 +93,16 @@ internal static class HostIntegrationChecks
             "Production transcode did not complete native progress/verification/publication.");
         if (!hdr)
         {
-            var filters = await NativeProcess.RunAsync(new(ffmpeg, ["-hide_banner", "-filters"]));
-            if (!Encoding.UTF8.GetString(filters.Output).Contains("iccgen", StringComparison.Ordinal))
-            {
-                Console.WriteLine("Skipped image execution: pinned test FFmpeg does not provide iccgen.");
-                return true;
-            }
             var preview = await new FramePreview(engine).RenderAsync(tools, media, timeline, new(Format: "png"));
-            check(preview.AsSpan().StartsWith(new byte[] { 137, 80, 78, 71, 13, 10, 26, 10 }), "Production viewport preview failed.");
+            check(preview.Length >= 46 && preview.AsSpan(37, 4).SequenceEqual("sRGB"u8), "Production viewport preview is missing sRGB signaling.");
             string image = Path.ChangeExtension(destination, ".png");
             var photo = await new FrameExporter(engine).ExportAsync(tools, media, new(Format: "png"), image, (_, _) => { });
             check(photo.Width > 0 && photo.Height > 0 && File.Exists(image), "Production still-image export failed.");
+            byte[] png = await File.ReadAllBytesAsync(image);
+            check(png.Length >= 46 && png.AsSpan(37, 4).SequenceEqual("sRGB"u8), "SDR PNG missing sRGB signaling.");
+            string jpeg = Path.ChangeExtension(destination, ".jpg");
+            await new FrameExporter(engine).ExportAsync(tools, media, new(Format: "sdr"), jpeg, (_, _) => { });
+            check((await File.ReadAllBytesAsync(jpeg)).AsSpan().IndexOf("ICC_PROFILE\0"u8) >= 0, "SDR JPEG missing sRGB ICC profile.");
         }
         return true;
     }

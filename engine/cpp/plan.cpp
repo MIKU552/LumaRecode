@@ -434,7 +434,12 @@ class planner
                "colorspace=gbr,zscale=matrix=2020_ncl:rangein=full:range=limited:dither=error_diffusion,"
                "format=yuv444p16le";
     }
-    std::vector<std::string> hdr_metadata()
+    struct static_hdr_arguments
+    {
+        std::string display, light;
+    };
+
+    static_hdr_arguments hdr_metadata(bool fixed_point, bool conflicting_only = false)
     {
         json_value *mastering = nullptr, *content = nullptr;
         for (const auto entry : side)
@@ -447,23 +452,41 @@ class planner
         constexpr const char *fields[] = {"green_x",       "green_y",      "blue_x",        "blue_y",
                                           "red_x",         "red_y",        "white_point_x", "white_point_y",
                                           "max_luminance", "min_luminance"};
-        std::vector<std::string> metadata, values;
-        for (size_t i = 0; i < 10; ++i)
-        {
-            if (member(mastering, fields[i]) == nullptr)
-                break;
-            const auto value = luma::probe_number(text(mastering, fields[i]));
-            values.push_back(codec == "hevc" ? number(round_even(value * (i < 8 ? 50000 : 10000)))
+        constexpr const char *light_fields[] = {"max_content", "max_average"};
+        const auto source_codec = text(video, "codec_name");
+        const auto conflicts = [&](json_value *expected, const auto &keys) {
+            return std::any_of(side.begin(), side.end(), [&](auto candidate) {
+                if (candidate == expected || text(candidate, "side_data_type") != text(expected, "side_data_type"))
+                    return false;
+                return std::any_of(std::begin(keys), std::end(keys), [&](const char *key) {
+                    const auto first = luma::probe_number(text(expected, key), NAN);
+                    const auto other = luma::probe_number(text(candidate, key), NAN);
+                    return std::abs(first - other) > luma::hdr_quantization_step(source_codec, key) + 1e-12;
+                });
+            });
+        };
+        static_hdr_arguments metadata;
+        std::vector<std::string> values;
+        if (mastering != nullptr && (!conflicting_only || conflicts(mastering, fields)))
+            for (size_t i = 0; i < std::size(fields); ++i)
+            {
+                const auto value = luma::probe_number(text(mastering, fields[i]), NAN);
+                if (!std::isfinite(value) || value < 0 || value > (i < 8 ? 1.0 : 214748.3647))
+                    break;
+                values.push_back(fixed_point ? number(round_even(value * (i < 8 ? 50000 : 10000)))
                                              : number(value, 8, false));
+            }
+        if (values.size() == std::size(fields))
+            metadata.display = "G(" + values[0] + "," + values[1] + ")B(" + values[2] + "," + values[3] +
+                               ")R(" + values[4] + "," + values[5] + ")WP(" + values[6] + "," + values[7] +
+                               ")L(" + values[8] + "," + values[9] + ")";
+        if (content != nullptr && (!conflicting_only || conflicts(content, light_fields)))
+        {
+            const auto peak = luma::int_field(json, content, light_fields[0], -1);
+            const auto average = luma::int_field(json, content, light_fields[1], -1);
+            if (peak >= 0 && peak <= 65535 && average >= 0 && average <= 65535)
+                metadata.light = std::to_string(peak) + "," + std::to_string(average);
         }
-        if (values.size() == 10)
-            metadata.push_back(std::string(codec == "hevc" ? "master-display" : "mastering-display") + "=G(" +
-                               values[0] + "," + values[1] + ")B(" + values[2] + "," + values[3] + ")R(" +
-                               values[4] + "," + values[5] + ")WP(" + values[6] + "," + values[7] + ")L(" +
-                               values[8] + "," + values[9] + ")");
-        if (member(content, "max_content") != nullptr && member(content, "max_average") != nullptr)
-            metadata.push_back(std::string(codec == "hevc" ? "max-cll" : "content-light") + "=" +
-                               text(content, "max_content") + "," + text(content, "max_average"));
         return metadata;
     }
 
@@ -587,6 +610,16 @@ class planner
         }
         if (window != nullptr && window->seek_frame > 0)
             add({"-seek_timestamp", "1", "-ss", number(window->seek_seconds)});
+        if (output == "hdr" && kind == "pq" && transform == "none")
+        {
+            // Supply the selected stream metadata to the decoder when coded frame metadata disagrees.
+            const auto metadata = hdr_metadata(true, true);
+            const auto stream = text(video, "index");
+            if (!metadata.display.empty())
+                add({"-mastering_display:" + stream, metadata.display});
+            if (!metadata.light.empty())
+                add({"-content_light:" + stream, metadata.light});
+        }
         add({"-protocol_whitelist", "file", "-format_whitelist", LR_MEDIA_INPUT_FORMATS, "-i", source_path,
              "-map", "0:" + text(video, "index"), "-map", motion ? "0:a:0?" : "0:a?",
              "-map_metadata", motion || transform.starts_with("log-") ? "-1" : "0", "-map_chapters",
@@ -737,10 +770,10 @@ class planner
             }
             if (preserve && hdr10plus)
                 put(extra, "dhdr10-info", "hdr10plus.json");
-            auto metadata = output == "hdr" && kind == "pq" && (codec == "hevc" || codec == "av1")
-                                ? hdr_metadata()
-                                : std::vector<std::string>{};
-            if (codec == "hevc" && !metadata.empty())
+            const auto metadata = output == "hdr" && kind == "pq" && (codec == "hevc" || codec == "av1")
+                                      ? hdr_metadata(codec == "hevc")
+                                      : static_hdr_arguments{};
+            if (codec == "hevc" && (!metadata.display.empty() || !metadata.light.empty()))
             {
                 put(extra, "hdr10", "1");
                 put(extra, "hdr10-opt", "1");
@@ -751,7 +784,11 @@ class planner
                 std::vector<std::string> parameters;
                 yyjson_mut_obj_foreach(extra, index, count, key, value)
                     parameters.push_back(json.text(key) + "=" + json.text(value));
-                parameters.insert(parameters.end(), metadata.begin(), metadata.end());
+                if (!metadata.display.empty())
+                    parameters.push_back(std::string(codec == "hevc" ? "master-display=" : "mastering-display=") +
+                                         metadata.display);
+                if (!metadata.light.empty())
+                    parameters.push_back(std::string(codec == "hevc" ? "max-cll=" : "content-light=") + metadata.light);
                 add({codec == "hevc"  ? "-x265-params"
                      : codec == "av1" ? "-svtav1-params"
                                       : "-x264-params",

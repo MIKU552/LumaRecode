@@ -55,6 +55,14 @@ std::vector<json_value *> side_data(json_value *media)
     }
     return result;
 }
+double hdr_quantization_step(std::string_view codec, std::string_view field)
+{
+    if (field == "max_content" || field == "max_average")
+        return 0;
+    if (codec == "av1")
+        return field == "max_luminance" ? 1.0 / 256 : field == "min_luminance" ? 1.0 / 16384 : 1.0 / 65536;
+    return field.ends_with("luminance") ? 1.0 / 10000 : 1.0 / 50000;
+}
 std::vector<json_value *> audio_streams(probe_json &json, json_value *media)
 {
     auto streams = objects(member(media, "streams"));

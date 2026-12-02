@@ -108,6 +108,23 @@ internal static class PlanChecks
             var status = NativePlanner.VerifyOutput(request, Encoding.UTF8.GetBytes(changed.ToJsonString())).Status;
             check((status == NativeStatus.Ok) == (delta < .00002), "Static HDR quantization tolerance differs.");
         }
+        var conflict = Source(path, "pq", null);
+        conflict.Video["codec_name"] = "av1";
+        var side = conflict.Video["side_data_list"]!.DeepClone().AsArray();
+        side[0]!["max_luminance"] = "10000000/256";
+        side[1]!["max_average"] = 999;
+        conflict.Frames.Add(new JsonObject { ["side_data_list"] = side });
+        var conflictRequest = Request(planner, tools, conflict, new(Purpose: "archive", Output: "hdr"), destination);
+        var conflictPlan = NativePlanner.Create(conflictRequest);
+        var arguments = Encoding.UTF8.GetString(conflictPlan.Data);
+        check(conflictPlan.Status == NativeStatus.Ok && arguments.Contains("-mastering_display:0", StringComparison.Ordinal)
+            && arguments.Contains("-content_light:0", StringComparison.Ordinal), "Conflicting AV1 frame HDR metadata was not overridden.");
+        check(NativePlanner.VerifyOutput(conflictRequest, encoded).Status == NativeStatus.Ok,
+            "HDR verification rejected output matching the source stream's mastering and light levels.");
+        var corrupted = JsonNode.Parse(encoded)!.AsObject();
+        corrupted["video"]!["side_data_list"]![0]!["max_luminance"] = "10000000/256";
+        check(NativePlanner.VerifyOutput(conflictRequest, Encoding.UTF8.GetBytes(corrupted.ToJsonString())).Status == NativeStatus.InvalidData,
+            "HDR verification accepted output carrying the conflicting frame luminance.");
         media.Video["bits_per_raw_sample"] = 10;
         media.Video["pix_fmt"] = "yuv420p10le";
         media.Video["side_data_list"]!.AsArray().Add(new JsonObject { ["side_data_type"] = "HDR10+ Dynamic Metadata (SMPTE 2094-40)", ["average_maxrgb"] = "10/100" });

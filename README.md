@@ -15,6 +15,11 @@ LumaRecode 是一款 Windows 和 macOS 视频工具。用它压缩视频、把�
   </picture>
 </a>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/windows-conversion-zh.webp" />
+  <img src="site/assets/windows-conversion-zh-light.webp" alt="映码 Windows 版的视频转换界面" width="900" />
+</picture>
+
 ## 功能
 
 | | Windows 11 · x64 / ARM64 | macOS 27+ · Apple Silicon |
@@ -36,6 +41,11 @@ LumaRecode 是一款 Windows 和 macOS 视频工具。用它压缩视频、把�
 外置 FFmpeg 版会查找 PATH（macOS 也查找 Homebrew），还可以在应用中指定 `ffmpeg` 和 `ffprobe`。Log 处理需要 `zscale` 和 `lut3d`。HDR 转 SDR 和部分 Dolby Vision 源需要 `libplacebo` 与 Vulkan。
 
 ## 预览、裁剪与图片
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/windows-photos-zh.webp" />
+  <img src="site/assets/windows-photos-zh-light.webp" alt="映码 Windows 版的图片与动态照片界面" width="900" />
+</picture>
 
 1. 打开素材，选择快速分享或软件归档，并确认输出色彩与格式。
 2. 打开时间轴播放或逐帧定位，设置开始帧和结束帧。也可以保留整段视频。

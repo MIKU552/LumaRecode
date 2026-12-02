@@ -200,12 +200,13 @@ void verify(luma::probe_json &json, json_value *plan, json_value *source, json_v
                     "SDR output retained HDR metadata.");
         }
     if (output_kind == "hdr" && text(options, "transform") == "none")
-        for (const auto before : before_side)
+        for (const auto *type : {"Mastering display metadata", "Content light level metadata"})
         {
-            const auto type = text(before, "side_data_type");
-            if (type != "Mastering display metadata" && type != "Content light level metadata")
+            // Match the same stream-first record that the planner uses for encoding.
+            const auto before = first(json, before_side, type);
+            if (before == nullptr)
                 continue;
-            const auto after = first(json, after_side, type.c_str());
+            const auto after = first(json, after_side, type);
             require(after != nullptr, "Output is missing source static HDR metadata.");
             yyjson_mut_obj_foreach(before, index, count, key, value)
             {
@@ -215,12 +216,7 @@ void verify(luma::probe_json &json, json_value *plan, json_value *source, json_v
                 const auto target = member(after, name.c_str());
                 const auto left = luma::probe_number(json.text(value), NAN),
                            right = luma::probe_number(json.text(target), NAN);
-                const auto tolerance = type == "Content light level metadata" ? 0.0
-                                       : codec == "av1"              ? name == "max_luminance"   ? 1.0 / 256
-                                                                       : name == "min_luminance" ? 1.0 / 16384
-                                                                                                 : 1.0 / 65536
-                                       : name.ends_with("luminance") ? 1.0 / 10000
-                                                                     : 1.0 / 50000;
+                const auto tolerance = luma::hdr_quantization_step(codec, name);
                 require(target != nullptr && std::isfinite(left) && std::isfinite(right) &&
                             std::abs(left - right) <= tolerance + 1e-12,
                         "Static HDR metadata exceeds target quantization tolerance.");

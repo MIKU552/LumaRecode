@@ -15,6 +15,11 @@ LumaRecode es una herramienta de vídeo para Windows y macOS. Permite comprimir 
   </picture>
 </a>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../site/assets/windows-conversion-es.webp" />
+  <img src="../../site/assets/windows-conversion-es-light.webp" alt="Conversión de vídeo de LumaRecode en Windows" width="900" />
+</picture>
+
 ## Funciones
 
 | | Windows 11 · x64 / ARM64 | macOS 27+ · Apple silicon |
@@ -36,6 +41,11 @@ El modo de compartir rápido usa un codificador de hardware que haya superado la
 Las ediciones con FFmpeg externo consultan PATH y, en macOS, Homebrew. También puedes indicar dónde están `ffmpeg` y `ffprobe` desde la aplicación. La conversión de Log usa `zscale` y `lut3d`. La conversión de HDR a SDR y algunas fuentes Dolby Vision usan `libplacebo` y Vulkan.
 
 ## Vista previa, recorte e imágenes
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../site/assets/windows-photos-es.webp" />
+  <img src="../../site/assets/windows-photos-es-light.webp" alt="Exportación de imágenes y fotos en movimiento en Windows" width="900" />
+</picture>
 
 1. Abre un vídeo, elige el modo de compartir rápido o de archivo y revisa la señal y el formato de salida.
 2. Abre la línea de tiempo para reproducir el vídeo, avanzar por fotogramas y fijar el primero y el último. También puedes conservar el vídeo completo.

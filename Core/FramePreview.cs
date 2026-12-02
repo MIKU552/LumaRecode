@@ -45,7 +45,7 @@ public sealed class FramePreview(Transcoder engine)
             + ",zscale=primaries=bt709:transfer=iec61966-2-1:matrix=gbr:range=full,format=gbrp16le,format=rgb24";
         filter += pixels
             ? FormattableString.Invariant($",scale={Width}:{Height}:force_original_aspect_ratio=decrease:force_divisible_by=2:reset_sar=1,pad={Width}:{Height}:(ow-iw)/2:(oh-ih)/2,format=bgra")
-            : ",iccgen=color_primaries=bt709:color_trc=iec61966-2-1:force=1";
+            : SrgbImage.DropInputProfile;
         arguments.AddRange(["-map", "0:" + source.Video.Text("index"), "-an", "-sn", "-dn", "-map_metadata", "-1", "-vf", filter,
             "-frames:v", count.ToString(System.Globalization.CultureInfo.InvariantCulture), "-fps_mode", "passthrough"]);
         arguments.AddRange(pixels
@@ -69,7 +69,7 @@ public sealed class FramePreview(Transcoder engine)
             {
                 throw new InvalidDataException("图片提取失败：" + result.Error);
             }
-            return result.Output;
+            return pixels ? result.Output : SrgbImage.TagPng(result.Output);
         }
         catch (NativeCleanupException)
         {

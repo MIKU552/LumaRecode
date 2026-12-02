@@ -15,6 +15,11 @@ LumaRecode is a video tool for Windows and macOS. Compress clips, turn camera Lo
   </picture>
 </a>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../site/assets/windows-conversion.webp" />
+  <img src="../../site/assets/windows-conversion-light.webp" alt="LumaRecode video conversion on Windows" width="900" />
+</picture>
+
 ## Features
 
 | | Windows 11 · x64 / ARM64 | macOS 27+ · Apple silicon |
@@ -36,6 +41,11 @@ Quick share uses a hardware encoder that passes the device check. Software archi
 Editions that use external FFmpeg check PATH and, on macOS, Homebrew. You can also set the paths to `ffmpeg` and `ffprobe` in the app. Log conversion uses `zscale` and `lut3d`. HDR-to-SDR and some Dolby Vision sources use `libplacebo` and Vulkan.
 
 ## Preview, trimming and images
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../site/assets/windows-photos.webp" />
+  <img src="../../site/assets/windows-photos-light.webp" alt="LumaRecode image and Motion Photo export on Windows" width="900" />
+</picture>
 
 1. Open a clip, choose quick share or software archive, and review the output signal and format.
 2. Open the timeline to play, step through frames, and set the first and last frames. You can also keep the whole clip.
