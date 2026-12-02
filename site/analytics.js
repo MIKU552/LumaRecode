@@ -117,14 +117,29 @@
     }
   }
 
+  function clearLegacyCookies() {
+    const streamCookie = "_ga_" + id.slice(2);
+    if (!document.cookie.split(";").some(cookie => cookie.trim().startsWith(streamCookie + "="))) return;
+    for (const name of ["_ga", streamCookie]) {
+      document.cookie = name + "=; Max-Age=0; Domain=miku552.top; Path=/; Secure; SameSite=Lax";
+    }
+  }
+
+  function pageFields() {
+    return {
+      page_location: location.origin + location.pathname,
+      page_referrer: lastPage || (document.referrer ? new URL(document.referrer).origin + "/" : ""),
+      page_title: document.title
+    };
+  }
+
   function trackPage() {
     if (choice !== "allow") return;
-    const url = location.origin + location.pathname;
-    if (lastPage === url) return;
-    const referrer = lastPage || (document.referrer ? new URL(document.referrer).origin + "/" : "");
-    window.gtag("set", { page_location: url, page_referrer: referrer, page_title: document.title });
-    window.gtag("event", "page_view", { send_to: id });
-    lastPage = url;
+    const page = pageFields();
+    if (lastPage === page.page_location) return;
+    window.gtag("set", page);
+    window.gtag("event", "page_view", { ...page, send_to: id });
+    lastPage = page.page_location;
   }
 
   function applyChoice(next) {
@@ -132,6 +147,7 @@
     allow.setAttribute("aria-pressed", String(choice === "allow"));
     decline.setAttribute("aria-pressed", String(choice === "deny"));
     window[optOut] = choice !== "allow";
+    clearLegacyCookies();
 
     if (choice !== "allow") {
       clearAnalyticsCookies();
@@ -145,9 +161,8 @@
       };
       window.gtag("consent", "default", denied);
       window.gtag("consent", "update", { ...denied, analytics_storage: "granted" });
-      window.gtag("js", new Date());
-      window.gtag("config", id, {
-        send_page_view: false,
+      window.gtag("set", {
+        ...pageFields(),
         cookie_domain: "none",
         cookie_prefix: cookiePrefix,
         cookie_flags: "Secure;SameSite=Lax",
@@ -156,6 +171,8 @@
         allow_google_signals: false,
         allow_ad_personalization_signals: false
       });
+      window.gtag("js", new Date());
+      window.gtag("config", id, { send_page_view: false });
       googleTag = document.createElement("script");
       googleTag.async = true;
       googleTag.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
@@ -173,7 +190,7 @@
   }
 
   panel.addEventListener("click", event => {
-    const next = event.target.closest("button[data-cookie-choice]")?.dataset.cookieChoice;
+    const next = event.target.closest?.("button[data-cookie-choice]")?.dataset.cookieChoice;
     if (!next) return;
     applyChoice(next);
     try {
@@ -219,8 +236,12 @@
   window.addEventListener("hashchange", render);
   document.addEventListener("analytics:page", trackPage);
   document.addEventListener("click", event => {
-    if (choice === "allow" && event.target.closest("[data-analytics-download]")) {
-      window.gtag("event", "download_click", { send_to: id, download_channel: "github" });
+    if (choice === "allow" && event.target.closest?.("[data-analytics-download]")) {
+      window.gtag("event", "download_click", {
+        page_location: location.origin + location.pathname,
+        send_to: id,
+        download_channel: "github"
+      });
     }
   });
   applySavedChoice();
