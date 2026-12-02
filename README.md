@@ -15,16 +15,30 @@ LumaRecode 是一款 Windows 和 macOS 视频工具。用它压缩视频、把�
   </picture>
 </a>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="site/assets/windows-conversion-zh.webp" />
-    <img src="site/assets/windows-conversion-zh-light.webp" alt="映码 Windows 版的视频转换界面" width="44%" />
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="site/assets/windows-photos-zh.webp" />
-    <img src="site/assets/windows-photos-zh-light.webp" alt="映码 Windows 版的图片与动态照片界面" width="44%" />
-  </picture>
-</p>
+<table>
+  <thead>
+    <tr>
+      <th align="center" scope="col">视频转换</th>
+      <th align="center" scope="col">图片与动态照片</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="site/assets/windows-conversion-zh.webp" />
+          <img src="site/assets/windows-conversion-zh-light.webp" alt="映码 Windows 版的视频转换界面" width="320" />
+        </picture>
+      </td>
+      <td align="center">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="site/assets/windows-photos-zh.webp" />
+          <img src="site/assets/windows-photos-zh-light.webp" alt="映码 Windows 版的图片与动态照片界面" width="320" />
+        </picture>
+      </td>
+    </tr>
+  </tbody>
+</table>
 
 ## 功能
 

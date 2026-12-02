@@ -15,16 +15,30 @@ LumaRecode は Windows と macOS 向けの動画ツールです。動画の圧�
   </picture>
 </a>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../../site/assets/windows-conversion-ja.webp" />
-    <img src="../../site/assets/windows-conversion-ja-light.webp" alt="Windows 版 LumaRecode の動画変換画面" width="44%" />
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../../site/assets/windows-photos-ja.webp" />
-    <img src="../../site/assets/windows-photos-ja-light.webp" alt="Windows 版 LumaRecode の静止画とモーションフォトの画面" width="44%" />
-  </picture>
-</p>
+<table>
+  <thead>
+    <tr>
+      <th align="center" scope="col">動画変換</th>
+      <th align="center" scope="col">画像・モーションフォト</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../../site/assets/windows-conversion-ja.webp" />
+          <img src="../../site/assets/windows-conversion-ja-light.webp" alt="Windows 版 LumaRecode の動画変換画面" width="320" />
+        </picture>
+      </td>
+      <td align="center">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../../site/assets/windows-photos-ja.webp" />
+          <img src="../../site/assets/windows-photos-ja-light.webp" alt="Windows 版 LumaRecode の静止画とモーションフォトの画面" width="320" />
+        </picture>
+      </td>
+    </tr>
+  </tbody>
+</table>
 
 ## 機能
 

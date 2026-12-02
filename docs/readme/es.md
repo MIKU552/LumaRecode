@@ -15,16 +15,30 @@ LumaRecode es una herramienta de vídeo para Windows y macOS. Permite comprimir 
   </picture>
 </a>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../../site/assets/windows-conversion-es.webp" />
-    <img src="../../site/assets/windows-conversion-es-light.webp" alt="Conversión de vídeo de LumaRecode en Windows" width="44%" />
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../../site/assets/windows-photos-es.webp" />
-    <img src="../../site/assets/windows-photos-es-light.webp" alt="Exportación de imágenes y fotos en movimiento en Windows" width="44%" />
-  </picture>
-</p>
+<table>
+  <thead>
+    <tr>
+      <th align="center" scope="col">Conversión de vídeo</th>
+      <th align="center" scope="col">Imágenes y fotos en movimiento</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../../site/assets/windows-conversion-es.webp" />
+          <img src="../../site/assets/windows-conversion-es-light.webp" alt="Conversión de vídeo de LumaRecode en Windows" width="320" />
+        </picture>
+      </td>
+      <td align="center">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../../site/assets/windows-photos-es.webp" />
+          <img src="../../site/assets/windows-photos-es-light.webp" alt="Exportación de imágenes y fotos en movimiento en Windows" width="320" />
+        </picture>
+      </td>
+    </tr>
+  </tbody>
+</table>
 
 ## Funciones
 

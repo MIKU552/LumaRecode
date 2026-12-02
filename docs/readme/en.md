@@ -15,16 +15,30 @@ LumaRecode is a video tool for Windows and macOS. Compress clips, turn camera Lo
   </picture>
 </a>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../../site/assets/windows-conversion.webp" />
-    <img src="../../site/assets/windows-conversion-light.webp" alt="LumaRecode video conversion on Windows" width="44%" />
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../../site/assets/windows-photos.webp" />
-    <img src="../../site/assets/windows-photos-light.webp" alt="LumaRecode image and Motion Photo export on Windows" width="44%" />
-  </picture>
-</p>
+<table>
+  <thead>
+    <tr>
+      <th align="center" scope="col">Video conversion</th>
+      <th align="center" scope="col">Images &amp; Motion Photos</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../../site/assets/windows-conversion.webp" />
+          <img src="../../site/assets/windows-conversion-light.webp" alt="LumaRecode video conversion on Windows" width="320" />
+        </picture>
+      </td>
+      <td align="center">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../../site/assets/windows-photos.webp" />
+          <img src="../../site/assets/windows-photos-light.webp" alt="LumaRecode image and Motion Photo export on Windows" width="320" />
+        </picture>
+      </td>
+    </tr>
+  </tbody>
+</table>
 
 ## Features
 
