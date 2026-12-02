@@ -206,20 +206,33 @@ void verify(luma::probe_json &json, json_value *plan, json_value *source, json_v
             const auto before = first(json, before_side, type);
             if (before == nullptr)
                 continue;
-            const auto after = first(json, after_side, type);
-            require(after != nullptr, "Output is missing source static HDR metadata.");
+            auto matching = after_side;
+            std::erase_if(matching, [&](auto entry) { return text(entry, "side_data_type") != type; });
+            require(!matching.empty(), "Output is missing source static HDR metadata.");
             yyjson_mut_obj_foreach(before, index, count, key, value)
             {
                 const auto name = json.text(key);
                 if (name == "side_data_type")
                     continue;
-                const auto target = member(after, name.c_str());
-                const auto left = luma::probe_number(json.text(value), NAN),
-                           right = luma::probe_number(json.text(target), NAN);
+                const auto expected = luma::probe_number(json.text(value), NAN);
                 const auto tolerance = luma::hdr_quantization_step(codec, name);
-                require(target != nullptr && std::isfinite(left) && std::isfinite(right) &&
-                            std::abs(left - right) <= tolerance + 1e-12,
-                        "Static HDR metadata exceeds target quantization tolerance.");
+                bool found = false;
+                for (const auto after : matching)
+                {
+                    const auto target = member(after, name.c_str());
+                    if (target == nullptr)
+                        continue;
+                    found = true;
+                    const auto actual = luma::probe_number(json.text(target), NAN);
+                    if (!std::isfinite(expected) || !std::isfinite(actual) ||
+                        std::abs(expected - actual) > tolerance + 1e-12)
+                        throw luma::probe_failure(LR_INVALID_DATA,
+                                                  "Static HDR metadata differs for " + name + ", expected " +
+                                                      std::to_string(expected) + ", got " + std::to_string(actual) +
+                                                      " (tolerance " + std::to_string(tolerance) + ").");
+                }
+                if (!found)
+                    throw luma::probe_failure(LR_INVALID_DATA, "Output is missing static HDR field " + name + ".");
             }
         }
 }

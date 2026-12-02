@@ -125,6 +125,17 @@ internal static class PlanChecks
         corrupted["video"]!["side_data_list"]![0]!["max_luminance"] = "10000000/256";
         check(NativePlanner.VerifyOutput(conflictRequest, Encoding.UTF8.GetBytes(corrupted.ToJsonString())).Status == NativeStatus.InvalidData,
             "HDR verification accepted output carrying the conflicting frame luminance.");
+        var outputWithFrame = JsonNode.Parse(encoded)!.AsObject();
+        var frameMastering = outputWithFrame["video"]!["side_data_list"]![0]!.DeepClone().AsObject();
+        frameMastering.Remove("min_luminance");
+        frameMastering["green_x"] = .17001;
+        outputWithFrame["frames"] = new JsonArray(new JsonObject { ["side_data_list"] = new JsonArray(frameMastering) });
+        check(NativePlanner.VerifyOutput(conflictRequest, Encoding.UTF8.GetBytes(outputWithFrame.ToJsonString())).Status == NativeStatus.Ok,
+            "HDR verification rejected a partial frame record with normal quantization and complete stream metadata.");
+        frameMastering["max_luminance"] = "10000000/256";
+        var wrongFrame = NativePlanner.VerifyOutput(conflictRequest, Encoding.UTF8.GetBytes(outputWithFrame.ToJsonString()));
+        check(wrongFrame.Status == NativeStatus.InvalidData && wrongFrame.Diagnostic.Contains("max_luminance", StringComparison.Ordinal),
+            "HDR verification missed a mismatched output frame with matching stream metadata.");
         media.Video["bits_per_raw_sample"] = 10;
         media.Video["pix_fmt"] = "yuv420p10le";
         media.Video["side_data_list"]!.AsArray().Add(new JsonObject { ["side_data_type"] = "HDR10+ Dynamic Metadata (SMPTE 2094-40)", ["average_maxrgb"] = "10/100" });
