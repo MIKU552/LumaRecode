@@ -232,14 +232,23 @@
   });
   window.addEventListener("hashchange", render);
   document.addEventListener("analytics:page", trackPage);
+
+  function trackDownload(channel) {
+    if (choice !== "allow" || !channel) return;
+    window.gtag("event", "download_click", {
+      page_location: location.origin + location.pathname,
+      send_to: id,
+      download_channel: channel
+    });
+  }
+
   document.addEventListener("click", event => {
-    if (choice === "allow" && event.target.closest?.("[data-analytics-download]")) {
-      window.gtag("event", "download_click", {
-        page_location: location.origin + location.pathname,
-        send_to: id,
-        download_channel: "github"
-      });
-    }
+    trackDownload(event.target.closest?.("[data-analytics-download]")?.dataset.analyticsDownload);
+  });
+  document.addEventListener("keydown", event => {
+    // The Store badge handles keyboard activation directly without dispatching a click.
+    if (!event.defaultPrevented || event.repeat || (event.key !== "Enter" && event.key !== " ")) return;
+    trackDownload(event.target.closest?.("ms-store-badge[data-analytics-download]")?.dataset.analyticsDownload);
   });
   applySavedChoice();
 })();
