@@ -16,6 +16,7 @@
     en: {
       settings: "Cookie settings",
       summary: "Allow Google Analytics to measure visits and how the site is used. You can change your choice here at any time.",
+      detailsLabel: "Analytics details",
       details: "Cloudflare Web Analytics measures traffic and performance without analytics cookies.",
       privacy: "Google’s data use",
       allow: "Allow analytics",
@@ -25,6 +26,7 @@
     zh: {
       settings: "Cookie 设置",
       summary: "允许 Google Analytics 统计访问和页面使用情况。你可以随时在这里更改选择。",
+      detailsLabel: "统计详情",
       details: "Cloudflare Web Analytics 提供访问量和网页性能统计，无需使用统计 Cookie。",
       privacy: "Google 如何使用数据",
       allow: "允许统计",
@@ -34,6 +36,7 @@
     ja: {
       settings: "Cookie の設定",
       summary: "Google Analytics によるアクセス数とサイトの利用状況の測定を許可できます。設定はいつでも変更できます。",
+      detailsLabel: "アクセス解析の詳細",
       details: "Cloudflare Web Analytics は、アクセス数とページのパフォーマンスの測定に解析用 Cookie を使用しません。",
       privacy: "Google によるデータの利用",
       allow: "解析を許可",
@@ -43,6 +46,7 @@
     es: {
       settings: "Preferencias de cookies",
       summary: "Permite que Google Analytics mida las visitas y el uso del sitio. Puedes cambiar tu elección aquí en cualquier momento.",
+      detailsLabel: "Detalles del análisis",
       details: "Cloudflare Web Analytics mide el tráfico y el rendimiento sin cookies de analítica.",
       privacy: "Uso de datos por Google",
       allow: "Permitir análisis",
@@ -64,10 +68,15 @@
   panel.tabIndex = -1;
   panel.setAttribute("aria-labelledby", "cookie-title");
   panel.innerHTML = `
-    <h2 id="cookie-title"></h2>
-    <button class="cookie-close" type="button">×</button>
+    <div class="cookie-header">
+      <h2 id="cookie-title"></h2>
+      <button class="cookie-close" type="button">×</button>
+    </div>
     <p class="cookie-summary"></p>
-    <p class="cookie-details"><span></span> <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer"></a></p>
+    <details class="cookie-details">
+      <summary></summary>
+      <p><span></span> <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer"></a></p>
+    </details>
     <div class="cookie-actions">
       <button type="button" data-cookie-choice="deny"></button>
       <button type="button" data-cookie-choice="allow"></button>
@@ -86,6 +95,7 @@
     panel.lang = lang || "en";
     panel.querySelector("h2").textContent = copy.settings;
     panel.querySelector(".cookie-summary").textContent = copy.summary;
+    panel.querySelector(".cookie-details summary").textContent = copy.detailsLabel;
     panel.querySelector(".cookie-details span").textContent = copy.details;
     panel.querySelector(".cookie-details a").textContent = copy.privacy;
     allow.textContent = copy.allow;
