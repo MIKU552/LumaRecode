@@ -8,6 +8,7 @@
   <link rel="icon" href="assets/lumarecode.png" type="image/png">
   <script src="appearance.js?v=3"></script>
   <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="analytics.css?v=1">
   <title>Privacy · LumaRecode</title>
 </head>
 <body>
@@ -40,6 +41,7 @@
       <h2>Website</h2>
       <p>This site is hosted on GitHub Pages. The site saves your language and appearance choices in your browser. GitHub records visitor IP addresses for security. Read the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a> for hosting and GitHub interactions. The official Microsoft Store badge loads scripts, images and an embedded page from get.microsoft.com and connects to Microsoft Store services when used. See the <a href="https://privacy.microsoft.com/privacystatement">Microsoft privacy statement</a>.</p>
       <p>This website uses Cloudflare Web Analytics to measure page visits and loading performance. Cloudflare collects these statistics without analytics cookies or browser fingerprinting. See the <a href="https://developers.cloudflare.com/web-analytics/about/">Cloudflare Web Analytics documentation</a>.</p>
+      <p>If you allow analytics, this website also uses Google Analytics cookies to measure page visits and clicks on the GitHub download link. Use Cookie settings at the bottom of the page to change your choice. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses this data</a>.</p>
     </section>
     <section id="zh" lang="zh-Hans" aria-labelledby="zh-heading">
       <h1 id="zh-heading">隐私</h1>
@@ -50,6 +52,7 @@
       <h2>项目网站</h2>
       <p>网站托管于 GitHub Pages。手动选择的语言和外观保存在你的浏览器中。GitHub 出于安全目的记录访客的 IP 地址。网站托管及 GitHub 交互详情见 <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub 隐私声明（英文）</a>。 官网的 Microsoft Store 徽章由微软提供，会从 get.microsoft.com 加载脚本、图片和嵌入页面，并在用户交互时连接微软商店服务。详情见 <a href="https://privacy.microsoft.com/privacystatement">微软隐私声明</a>。</p>
       <p>本网站使用 Cloudflare Web Analytics 统计网页访问量和加载性能。Cloudflare 无需使用统计 Cookie 或浏览器指纹即可收集这些汇总数据。详情见 <a href="https://developers.cloudflare.com/web-analytics/about/">Cloudflare Web Analytics 说明</a>。</p>
+      <p>你允许统计后，本网站还会使用 Google Analytics Cookie 统计网页访问和 GitHub 下载链接的点击次数。你可以在页脚的「Cookie 设置」里更改选择。详情见 <a href="https://policies.google.com/technologies/partner-sites">Google 如何使用这些数据</a>。</p>
     </section>
     <section id="ja" lang="ja" aria-labelledby="ja-heading">
       <h1 id="ja-heading">プライバシー</h1>
@@ -60,6 +63,7 @@
       <h2>ウェブサイト</h2>
       <p>このサイトは GitHub Pages を利用しています。手動で選んだ言語と外観はブラウザーに保存されます。GitHub はセキュリティのためにアクセス元の IP アドレスを記録します。詳細は <a href="https://docs.github.com/ja/site-policy/privacy-policies/github-general-privacy-statement">GitHub のプライバシーステートメント</a>をご覧ください。 公式 Microsoft Store バッジは get.microsoft.com からスクリプト、画像、埋め込みページを読み込み、操作時に Microsoft Store のサービスに接続します。詳細は <a href="https://privacy.microsoft.com/privacystatement">Microsoft プライバシー ステートメント</a>をご覧ください。</p>
       <p>このサイトでは、ページの閲覧数と読み込みパフォーマンスの測定に Cloudflare Web Analytics を使用します。統計の収集に Cookie やブラウザーフィンガープリントは使用されません。詳細は <a href="https://developers.cloudflare.com/web-analytics/about/">Cloudflare Web Analytics のドキュメント</a>をご覧ください。</p>
+      <p>解析を許可すると、このサイトでは Google Analytics の Cookie を使ってページの閲覧数と GitHub のダウンロードリンクのクリック数を計測します。ページ下部の「Cookie の設定」でいつでも変更できます。詳しくは <a href="https://policies.google.com/technologies/partner-sites">Google によるデータの利用</a>をご覧ください。</p>
     </section>
     <section id="es" lang="es" aria-labelledby="es-heading">
       <h1 id="es-heading">Privacidad</h1>
@@ -70,8 +74,13 @@
       <h2>Sitio web</h2>
       <p>El sitio está alojado en GitHub Pages. Tus elecciones de idioma y apariencia se guardan en tu navegador. GitHub registra las direcciones IP de los visitantes por motivos de seguridad. Consulta la <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement">declaración de privacidad de GitHub</a> para conocer los detalles del alojamiento y las interacciones en GitHub. La insignia oficial de Microsoft Store carga scripts, imágenes y una página integrada desde get.microsoft.com y se conecta a los servicios de Microsoft Store al utilizarla. Consulta la <a href="https://privacy.microsoft.com/privacystatement">declaración de privacidad de Microsoft</a>.</p>
       <p>Este sitio utiliza Cloudflare Web Analytics para medir las visitas y el rendimiento de carga. Cloudflare recoge estas estadísticas sin cookies de analítica ni técnicas de huella digital del navegador. Consulta la <a href="https://developers.cloudflare.com/web-analytics/about/">documentación de Cloudflare Web Analytics</a>.</p>
+      <p>Si permites el análisis, este sitio también usa cookies de Google Analytics para medir las visitas y los clics en el enlace de descargas de GitHub. Puedes cambiar tu elección en Preferencias de cookies, al pie de la página. Consulta <a href="https://policies.google.com/technologies/partner-sites">cómo usa Google estos datos</a>.</p>
     </section>
   </main>
+  <footer class="wrap footer">
+    <button class="analytics-settings" type="button" data-analytics-settings hidden></button>
+  </footer>
+  <script defer src="analytics.js?v=1"></script>
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"e910b2e3e0404a29a2814204cf5fe363"}'></script>
 </body>
 </html>

@@ -1,0 +1,123 @@
+.cookie-panel,
+.analytics-settings {
+  --cookie-surface: var(--surface-container, var(--panel, #fff));
+  --cookie-text: var(--on-surface, var(--text, #242424));
+  --cookie-muted: var(--on-surface-variant, var(--muted, #595959));
+  --cookie-line: var(--outline-variant, var(--button-border, #c9cecc));
+  --cookie-accent: var(--primary, var(--accent, #266e65));
+  --cookie-hover: var(--surface-container-high, var(--button-hover, #f0f6f4));
+}
+
+.analytics-settings[hidden],
+.cookie-panel[hidden] {
+  display: none;
+}
+
+.analytics-settings {
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--cookie-muted);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+
+.cookie-panel {
+  box-sizing: border-box;
+  position: fixed;
+  z-index: 30;
+  inset-inline-end: max(1rem, env(safe-area-inset-right));
+  inset-block-end: max(1rem, env(safe-area-inset-bottom));
+  width: min(27rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  padding: 1.125rem 1.25rem;
+  border: 1px solid var(--cookie-line);
+  border-radius: 1rem;
+  background: var(--cookie-surface);
+  color: var(--cookie-text);
+  box-shadow: 0 .6rem 2rem #0004;
+  font-size: .9rem;
+  line-height: 1.5;
+}
+
+.cookie-panel h2 {
+  margin: 0 2.25rem .5rem 0;
+  font-size: 1.08rem;
+  font-weight: 680;
+}
+
+.cookie-panel p {
+  margin: 0 0 .6rem;
+}
+
+.cookie-panel .cookie-details {
+  color: var(--cookie-muted);
+  font-size: .82rem;
+}
+
+.cookie-panel a {
+  color: var(--cookie-accent);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.cookie-panel button {
+  box-sizing: border-box;
+  padding: .5rem .65rem;
+  border: 1px solid var(--cookie-line);
+  border-radius: .5rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.cookie-panel button:is(:hover, :active) {
+  background: var(--cookie-hover);
+}
+
+.cookie-panel .cookie-close {
+  position: absolute;
+  inset-block-start: .5rem;
+  inset-inline-end: .5rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border-color: transparent;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.cookie-actions {
+  display: flex;
+  gap: .6rem;
+  margin-top: .85rem;
+}
+
+.cookie-actions button {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  font-weight: 650;
+}
+
+.cookie-actions [aria-pressed="true"] {
+  border-color: var(--cookie-accent);
+  color: var(--cookie-accent);
+}
+
+.analytics-settings:focus-visible,
+.cookie-panel:focus-visible,
+.cookie-panel :focus-visible {
+  outline: 2px solid var(--cookie-accent);
+  outline-offset: 3px;
+}
+
+.analytics-settings,
+.cookie-panel :is(a, button) {
+  -webkit-tap-highlight-color: transparent;
+}
