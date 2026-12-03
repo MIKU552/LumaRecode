@@ -53,6 +53,14 @@ LumaRecode is a video tool for Windows and macOS. Compress clips, turn camera Lo
 
 Quick share uses a hardware encoder that passes the device check. Software archive uses x264, x265, or SVT-AV1. Supported camera profiles include DJI D-Log M, Samsung Log, Mi-Log, Apple Log, and Apple Log 2. ProRes RAW support depends on the FFmpeg decoder. [Color conversion](../color-conversion.md#english)
 
+### Hardware testing and maintenance
+
+The software archive and Intel QSV presets come from local comparisons of image quality, file size, and encoding speed. NVIDIA NVENC, AMD AMF, and Media Foundation settings were chosen with reference to vendor documentation and FFmpeg's implementations. The quality values for those backends and Apple VideoToolbox are starting points for tuning. [Encoding preset benchmark](../benchmarks/encoding-benchmark.md#english) · [Hardware encoding references](../architecture.md#windows-hardware-encoding)
+
+The maintainer currently lacks hardware for hands-on testing of NVIDIA NVENC, AMD AMF, and Media Foundation encoders on Qualcomm Snapdragon devices. Windows ARM64 devices and Apple Silicon Macs are also unavailable for local testing. GitHub Actions builds and runs automated checks for Windows ARM64 and macOS. [Build and test workflow](../../.github/workflows/native-core.yml)
+
+Limited access to test devices has put further platform-specific work and preset tuning on hold. Pull requests with fixes or preset adjustments verified on real hardware are welcome. Include the device model, OS and driver versions, and either steps to reproduce or encoding logs to help reviewers verify the changes.
+
 ## Install
 
 - **Windows** · Install from the [Microsoft Store](https://apps.microsoft.com/detail/9N71VF8GJT6F), or download manually from GitHub Releases. The MSIX package distributed through Microsoft Store is digitally signed by Microsoft. Choose x64 or ARM64. Run the single EXE directly, extract the portable ZIP and open `LumaRecode.exe`, or install the MSI for your user account. AOT builds run directly. Framework-dependent builds offer a Microsoft download link at startup when the runtime is missing. [.NET 11 Runtime](https://dotnet.microsoft.com/download/dotnet/11.0)

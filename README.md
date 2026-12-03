@@ -53,6 +53,14 @@ LumaRecode 是一款 Windows 和 macOS 视频工具。用它压缩视频、把�
 
 快速分享使用探测通过的硬件编码器，软件归档使用 x264、x265 或 SVT-AV1。支持 DJI D-Log M、Samsung Log、Mi-Log、Apple Log 和 Apple Log 2。ProRes RAW 支持取决于 FFmpeg 解码器。[色彩转换](docs/color-conversion.md#简体中文)
 
+### 硬件验证与维护范围
+
+软件归档和 Intel QSV 的预设来自本机对画质、文件体积和编码速度的对照测试。NVIDIA NVENC、AMD AMF 和 Media Foundation 的参数参考厂商文档与 FFmpeg 实现选取。这些后端和 Apple VideoToolbox 的质量值是调校起点。 [编码预设测试](docs/benchmarks/encoding-benchmark.md#简体中文) · [硬件编码参考资料](docs/architecture.md#windows-硬件编码)
+
+NVIDIA NVENC、AMD AMF 和高通骁龙设备上的 Media Foundation 硬件编码暂缺实机验证。维护者手头也没有 Windows ARM64 设备或 Apple Silicon Mac 做本地回归测试。Windows ARM64 和 macOS 版由 GitHub Actions 构建并运行自动检查。 [自动构建与测试](.github/workflows/native-core.yml)
+
+受设备条件限制，额外的平台适配和预设调校暂缓。欢迎提交经过实机验证的修复或预设调整 PR。附上设备型号、系统及驱动版本、复现步骤或编码日志，有助于复核。
+
 ## 安装
 
 - **Windows** · 通过 [Microsoft Store](https://apps.microsoft.com/detail/9N71VF8GJT6F) 安装，或从 GitHub Releases 手动下载。Microsoft Store 分发的 MSIX 安装包由微软官方签名。选 x64 或 ARM64。单文件 EXE 可直接运行。便携 ZIP 解压后打开 `LumaRecode.exe`。MSI 将应用装到当前用户目录。AOT 版可直接启动，外置 .NET 版缺少运行时时可从启动提示打开微软下载页。[.NET 11 Runtime](https://dotnet.microsoft.com/download/dotnet/11.0)

@@ -53,6 +53,14 @@ LumaRecode は Windows と macOS 向けの動画ツールです。動画の圧�
 
 クイック共有では動作確認に通ったハードウェアエンコーダーを使います。ソフトウェアアーカイブでは x264、x265、SVT-AV1 を使います。DJI D-Log M、Samsung Log、Mi-Log、Apple Log、Apple Log 2 に対応しています。ProRes RAW の対応状況は FFmpeg のデコーダーによって異なります。[カラー変換（中国語・英語）](../color-conversion.md#english)
 
+### 実機検証とメンテナンス
+
+ソフトウェアアーカイブと Intel QSV のプリセットは、画質、ファイルサイズ、エンコード速度を手元の実機で比較して決めました。NVIDIA NVENC、AMD AMF、Media Foundation の設定は、各社の資料と FFmpeg の実装を参考にしています。これらのエンコーダーと Apple VideoToolbox の品質設定は、調整の出発点です。 [プリセットの比較テスト（英語）](../benchmarks/encoding-benchmark.md#english) · [ハードウェアエンコードの参考資料（英語）](../architecture.md#windows-hardware-encoding)
+
+現在、メンテナーの手元には NVIDIA NVENC、AMD AMF、および Qualcomm Snapdragon 搭載端末での Media Foundation によるハードウェアエンコードを検証できる機材がありません。ローカルでの検証に使える Windows ARM64 端末や Apple Silicon 搭載 Mac もありません。Windows ARM64 版と macOS 版のビルドと自動チェックは GitHub Actions で行っています。 [ビルドとテストのワークフロー](../../.github/workflows/native-core.yml)
+
+検証機材が限られているため、追加のプラットフォーム対応やプリセットの調整は当面保留しています。実機で確認した修正やプリセット調整のプルリクエストを歓迎します。機種、OS とドライバーのバージョン、再現手順やエンコードログがあると確認しやすくなります。
+
 ## インストール
 
 - **Windows** · [Microsoft Store](https://apps.microsoft.com/detail/9N71VF8GJT6F) からインストールするか、GitHub Releases から手動でダウンロードできます。Microsoft Store で配布される MSIX パッケージには Microsoft のデジタル署名が付与されます。x64 または ARM64 を選びます。単体の EXE を起動するか、ポータブル ZIP を展開して `LumaRecode.exe` を開くか、MSI を実行してユーザー単位でインストールします。AOT 版はそのまま起動できます。外部ランタイム版で .NET 11 Runtime が見つからない場合は、起動時のダイアログからダウンロードページを開けます。[.NET 11 Runtime（英語）](https://dotnet.microsoft.com/download/dotnet/11.0)

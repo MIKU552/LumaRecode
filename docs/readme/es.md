@@ -53,6 +53,14 @@ LumaRecode es una herramienta de vídeo para Windows y macOS. Permite comprimir 
 
 El modo de compartir rápido usa un codificador de hardware que haya superado la comprobación del dispositivo. El modo de archivo usa x264, x265 o SVT-AV1. Admite DJI D-Log M, Samsung Log, Mi-Log, Apple Log y Apple Log 2. La compatibilidad con ProRes RAW depende del decodificador de FFmpeg. [Conversión de color (chino e inglés)](../color-conversion.md#english)
 
+### Pruebas de hardware y mantenimiento
+
+Los preajustes de archivado por software y de Intel QSV proceden de pruebas locales que compararon la calidad de imagen, el tamaño de archivo y la velocidad de codificación. Los parámetros de NVIDIA NVENC, AMD AMF y Media Foundation se eligieron tomando como referencia la documentación de los fabricantes y las implementaciones de FFmpeg. Los valores de calidad de esos codificadores y de Apple VideoToolbox son puntos de partida para el ajuste. [Pruebas de los preajustes (en inglés)](../benchmarks/encoding-benchmark.md#english) · [Referencias de codificación por hardware (en inglés)](../architecture.md#windows-hardware-encoding)
+
+Actualmente, la persona a cargo del proyecto no dispone de equipos para probar NVIDIA NVENC, AMD AMF ni la codificación por hardware con Media Foundation en dispositivos con Qualcomm Snapdragon. Tampoco dispone de equipos con Windows ARM64 ni de Mac con Apple Silicon para pruebas locales. GitHub Actions compila y ejecuta pruebas automatizadas para Windows ARM64 y macOS. [Flujo de compilación y pruebas](../../.github/workflows/native-core.yml)
+
+El acceso limitado a equipos de prueba deja en pausa la adaptación adicional a estas plataformas y el ajuste de sus preajustes. Se agradecen los pull requests con correcciones o ajustes comprobados en equipos reales. Para facilitar la revisión, indica el modelo del dispositivo, las versiones del sistema y del controlador, y los pasos para reproducir el problema o los registros de codificación.
+
 ## Instalación
 
 - **Windows** · Instala desde [Microsoft Store](https://apps.microsoft.com/detail/9N71VF8GJT6F) o descarga manualmente desde GitHub Releases. El paquete MSIX distribuido a través de Microsoft Store está firmado digitalmente por Microsoft. Elige x64 o ARM64. Puedes abrir el EXE directamente, extraer el ZIP portátil y abrir `LumaRecode.exe`, o instalar el MSI para tu cuenta. La edición AOT funciona sin instalar el entorno de ejecución. Si la edición con .NET externo lo necesita, el aviso de inicio ofrece un enlace de descarga de Microsoft. [.NET 11 Runtime (inglés)](https://dotnet.microsoft.com/download/dotnet/11.0)
