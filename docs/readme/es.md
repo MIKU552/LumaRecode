@@ -60,6 +60,10 @@ El modo de compartir rápido usa un codificador de hardware que haya superado la
 
 Las ediciones con FFmpeg externo consultan PATH y, en macOS, Homebrew. También puedes indicar dónde están `ffmpeg` y `ffprobe` desde la aplicación. La conversión de Log usa `zscale` y `lut3d`. La conversión de HDR a SDR y algunas fuentes Dolby Vision usan `libplacebo` y Vulkan.
 
+### Compilaciones de FFmpeg
+
+Gracias al proyecto FFmpeg y a quienes mantienen sus compilaciones. Las ediciones de Windows que incluyen FFmpeg, incluida la de Microsoft Store, usan la compilación de BtbN en x64 y la de tordona en ARM64. La edición FFmpeg Full para macOS usa la compilación de Homebrew. Los paquetes incluyen las licencias originales y la información de compilación. [FFmpeg](https://ffmpeg.org/) · [BtbN](https://github.com/FFmpeg-Builds/FFmpeg-Builds) · [tordona](https://github.com/tordona/ffmpeg-win-arm64) · [Homebrew](https://brew.sh/) · [Código fuente correspondiente para Windows](../windows-ffmpeg-sources.md)
+
 ## Vista previa, recorte e imágenes
 
 1. Abre un vídeo, elige el modo de compartir rápido o de archivo y revisa la señal y el formato de salida.

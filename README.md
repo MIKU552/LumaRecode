@@ -60,6 +60,10 @@ LumaRecode 是一款 Windows 和 macOS 视频工具。用它压缩视频、把�
 
 外置 FFmpeg 版会查找 PATH（macOS 也查找 Homebrew），还可以在应用中指定 `ffmpeg` 和 `ffprobe`。Log 处理需要 `zscale` 和 `lut3d`。HDR 转 SDR 和部分 Dolby Vision 源需要 `libplacebo` 与 Vulkan。
 
+### FFmpeg 构建来源
+
+感谢 FFmpeg 项目和各平台的构建维护者。Windows 内置版（包括 Microsoft Store 版）在 x64 使用 BtbN，在 ARM64 使用 tordona。macOS 的 FFmpeg Full 版使用 Homebrew 的构建。上游许可证和构建信息随包附带。[FFmpeg](https://ffmpeg.org/) · [BtbN](https://github.com/FFmpeg-Builds/FFmpeg-Builds) · [tordona](https://github.com/tordona/ffmpeg-win-arm64) · [Homebrew](https://brew.sh/) · [Windows 对应源码](docs/windows-ffmpeg-sources.md)
+
 ## 预览、裁剪与图片
 
 1. 打开素材，选择快速分享或软件归档，并确认输出色彩与格式。

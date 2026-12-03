@@ -60,6 +60,10 @@ Quick share uses a hardware encoder that passes the device check. Software archi
 
 Editions that use external FFmpeg check PATH and, on macOS, Homebrew. You can also set the paths to `ffmpeg` and `ffprobe` in the app. Log conversion uses `zscale` and `lut3d`. HDR-to-SDR and some Dolby Vision sources use `libplacebo` and Vulkan.
 
+### FFmpeg build credits
+
+Thanks to the FFmpeg project and the build maintainers. Bundled Windows editions, including Microsoft Store, use BtbN on x64 and tordona on ARM64. The macOS FFmpeg Full edition uses Homebrew's build. Upstream licenses and build information are included in the packages. [FFmpeg](https://ffmpeg.org/) · [BtbN](https://github.com/FFmpeg-Builds/FFmpeg-Builds) · [tordona](https://github.com/tordona/ffmpeg-win-arm64) · [Homebrew](https://brew.sh/) · [Windows corresponding source](../windows-ffmpeg-sources.md)
+
 ## Preview, trimming and images
 
 1. Open a clip, choose quick share or software archive, and review the output signal and format.
