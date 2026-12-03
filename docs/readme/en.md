@@ -57,7 +57,10 @@ Quick share uses a hardware encoder that passes the device check. Software archi
 
 The software archive and Intel QSV presets come from local comparisons of image quality, file size, and encoding speed. NVIDIA NVENC, AMD AMF, and Media Foundation settings were chosen with reference to vendor documentation and FFmpeg's implementations. The quality values for those backends and Apple VideoToolbox are starting points for tuning. [Encoding preset benchmark](../benchmarks/encoding-benchmark.md#english) · [Hardware encoding references](../architecture.md#windows-hardware-encoding)
 
-The maintainer currently lacks hardware for hands-on testing of NVIDIA NVENC, AMD AMF, and Media Foundation encoders on Qualcomm Snapdragon devices. Windows ARM64 devices and Apple Silicon Macs are also unavailable for local testing. GitHub Actions builds and runs automated checks for Windows ARM64 and macOS. [Build and test workflow](../../.github/workflows/native-core.yml)
+The maintainer currently lacks hardware for hands-on testing of NVIDIA NVENC, AMD AMF, and Media Foundation encoders on Qualcomm Snapdragon devices. GitHub Actions builds and runs automated checks for Windows ARM64 and macOS. [Build and test workflow](../../.github/workflows/native-core.yml)
+
+- **Windows ARM64** shares the WinUI 3 interface with x64. Installation, drivers, and hardware encoding still need testing on ARM64 devices.
+- **macOS** has a separate SwiftUI interface. Automated tests launch the app and open a sample video. The maintainer currently lacks an Apple Silicon Mac for hands-on review of the layout, interactions, and complete workflows.
 
 Limited access to test devices has put further platform-specific work and preset tuning on hold. Pull requests with fixes or preset adjustments verified on real hardware are welcome. Include the device model, OS and driver versions, and either steps to reproduce or encoding logs to help reviewers verify the changes.
 

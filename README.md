@@ -57,7 +57,10 @@ LumaRecode 是一款 Windows 和 macOS 视频工具。用它压缩视频、把�
 
 软件归档和 Intel QSV 的预设来自本机对画质、文件体积和编码速度的对照测试。NVIDIA NVENC、AMD AMF 和 Media Foundation 的参数参考厂商文档与 FFmpeg 实现选取。这些后端和 Apple VideoToolbox 的质量值是调校起点。 [编码预设测试](docs/benchmarks/encoding-benchmark.md#简体中文) · [硬件编码参考资料](docs/architecture.md#windows-硬件编码)
 
-NVIDIA NVENC、AMD AMF 和高通骁龙设备上的 Media Foundation 硬件编码暂缺实机验证。维护者手头也没有 Windows ARM64 设备或 Apple Silicon Mac 做本地回归测试。Windows ARM64 和 macOS 版由 GitHub Actions 构建并运行自动检查。 [自动构建与测试](.github/workflows/native-core.yml)
+NVIDIA NVENC、AMD AMF 和高通骁龙设备上的 Media Foundation 硬件编码暂缺实机验证。Windows ARM64 和 macOS 版均由 GitHub Actions 构建并运行自动检查。 [自动构建与测试](.github/workflows/native-core.yml)
+
+- **Windows ARM64** 与 x64 共用同一套 WinUI 3 界面。ARM64 设备上的安装、驱动和硬件编码兼容性仍待实机验证。
+- **macOS** 使用独立的 SwiftUI 界面。自动测试会启动应用并打开样片。维护者手头暂无 Apple Silicon Mac，界面布局、交互和完整使用流程还缺少人工验收。
 
 受设备条件限制，额外的平台适配和预设调校暂缓。欢迎提交经过实机验证的修复或预设调整 PR。附上设备型号、系统及驱动版本、复现步骤或编码日志，有助于复核。
 

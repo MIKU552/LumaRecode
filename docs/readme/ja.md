@@ -57,7 +57,10 @@ LumaRecode は Windows と macOS 向けの動画ツールです。動画の圧�
 
 ソフトウェアアーカイブと Intel QSV のプリセットは、画質、ファイルサイズ、エンコード速度を手元の実機で比較して決めました。NVIDIA NVENC、AMD AMF、Media Foundation の設定は、各社の資料と FFmpeg の実装を参考にしています。これらのエンコーダーと Apple VideoToolbox の品質設定は、調整の出発点です。 [プリセットの比較テスト（英語）](../benchmarks/encoding-benchmark.md#english) · [ハードウェアエンコードの参考資料（英語）](../architecture.md#windows-hardware-encoding)
 
-現在、メンテナーの手元には NVIDIA NVENC、AMD AMF、および Qualcomm Snapdragon 搭載端末での Media Foundation によるハードウェアエンコードを検証できる機材がありません。ローカルでの検証に使える Windows ARM64 端末や Apple Silicon 搭載 Mac もありません。Windows ARM64 版と macOS 版のビルドと自動チェックは GitHub Actions で行っています。 [ビルドとテストのワークフロー](../../.github/workflows/native-core.yml)
+現在、メンテナーの手元には NVIDIA NVENC、AMD AMF、および Qualcomm Snapdragon 搭載端末での Media Foundation によるハードウェアエンコードを検証できる機材がありません。Windows ARM64 版と macOS 版のビルドと自動チェックは GitHub Actions で行っています。 [ビルドとテストのワークフロー](../../.github/workflows/native-core.yml)
+
+- **Windows ARM64** は x64 版と同じ WinUI 3 インターフェースを使います。ARM64 端末でのインストール、ドライバー、ハードウェアエンコードの互換性は実機での検証が必要です。
+- **macOS** には独自の SwiftUI インターフェースがあります。自動テストではアプリを起動してサンプル動画を開きます。メンテナーの手元に Apple Silicon 搭載 Mac がないため、画面の配置や操作、一連の作業手順は手動での確認が十分にできていません。
 
 検証機材が限られているため、追加のプラットフォーム対応やプリセットの調整は当面保留しています。実機で確認した修正やプリセット調整のプルリクエストを歓迎します。機種、OS とドライバーのバージョン、再現手順やエンコードログがあると確認しやすくなります。
 
