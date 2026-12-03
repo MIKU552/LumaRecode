@@ -815,6 +815,72 @@
         }
       }
     },
+    "Use bundled FFmpeg": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用内置 FFmpeg"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "内蔵の FFmpeg を使用"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar FFmpeg incluido"
+          }
+        }
+      }
+    },
+    "Restore automatic detection": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复自动检测"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自動検出に戻す"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurar detección automática"
+          }
+        }
+      }
+    },
+    "Leave the paths blank to use the bundled FFmpeg and ffprobe.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "留空时使用内置 FFmpeg 和 ffprobe。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "空欄の場合は内蔵の FFmpeg と ffprobe を使用します。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deja las rutas vacías para usar FFmpeg y ffprobe incluidos."
+          }
+        }
+      }
+    },
     "Leave the paths blank to use the tools found in PATH or Homebrew.": {
       "localizations": {
         "zh-Hans": {

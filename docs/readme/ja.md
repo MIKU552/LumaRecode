@@ -15,11 +15,11 @@ LumaRecode は Windows と macOS 向けの動画ツールです。動画の圧�
   </picture>
 </a>
 
-<table>
+<table width="100%">
   <thead>
     <tr>
-      <th align="center" scope="col">動画変換</th>
-      <th align="center" scope="col">画像・モーションフォト</th>
+      <th align="center" scope="col" width="50%">動画変換</th>
+      <th align="center" scope="col" width="50%">画像・モーションフォト</th>
     </tr>
   </thead>
   <tbody>
@@ -27,13 +27,13 @@ LumaRecode は Windows と macOS 向けの動画ツールです。動画の圧�
       <td align="center">
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="../../site/assets/windows-conversion-ja.webp" />
-          <img src="../../site/assets/windows-conversion-ja-light.webp" alt="Windows 版 LumaRecode の動画変換画面" width="320" />
+          <img src="../../site/assets/windows-conversion-ja-light.webp" alt="Windows 版 LumaRecode の動画変換画面" width="100%" />
         </picture>
       </td>
       <td align="center">
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="../../site/assets/windows-photos-ja.webp" />
-          <img src="../../site/assets/windows-photos-ja-light.webp" alt="Windows 版 LumaRecode の静止画とモーションフォトの画面" width="320" />
+          <img src="../../site/assets/windows-photos-ja-light.webp" alt="Windows 版 LumaRecode の静止画とモーションフォトの画面" width="100%" />
         </picture>
       </td>
     </tr>

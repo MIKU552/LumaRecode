@@ -15,11 +15,11 @@ LumaRecode is a video tool for Windows and macOS. Compress clips, turn camera Lo
   </picture>
 </a>
 
-<table>
+<table width="100%">
   <thead>
     <tr>
-      <th align="center" scope="col">Video conversion</th>
-      <th align="center" scope="col">Images &amp; Motion Photos</th>
+      <th align="center" scope="col" width="50%">Video conversion</th>
+      <th align="center" scope="col" width="50%">Images &amp; Motion Photos</th>
     </tr>
   </thead>
   <tbody>
@@ -27,13 +27,13 @@ LumaRecode is a video tool for Windows and macOS. Compress clips, turn camera Lo
       <td align="center">
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="../../site/assets/windows-conversion.webp" />
-          <img src="../../site/assets/windows-conversion-light.webp" alt="LumaRecode video conversion on Windows" width="320" />
+          <img src="../../site/assets/windows-conversion-light.webp" alt="LumaRecode video conversion on Windows" width="100%" />
         </picture>
       </td>
       <td align="center">
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="../../site/assets/windows-photos.webp" />
-          <img src="../../site/assets/windows-photos-light.webp" alt="LumaRecode image and Motion Photo export on Windows" width="320" />
+          <img src="../../site/assets/windows-photos-light.webp" alt="LumaRecode image and Motion Photo export on Windows" width="100%" />
         </picture>
       </td>
     </tr>

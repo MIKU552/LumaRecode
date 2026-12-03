@@ -4,6 +4,10 @@
 
 ## 简体中文
 
+### 5.0.5
+
+- Windows 和 macOS 的内置版默认使用随包附带的 FFmpeg 和 ffprobe。工具设置可指定其他路径，并可一键切回内置工具。外置版仍支持自动查找已安装的工具。
+
 ### 5.0.4
 
 - 修复 OBS 录制的 BT.2020 PQ 视频在转成 HDR 时因片源的静态元数据不一致而导出失败的问题。
@@ -324,6 +328,10 @@
 - 支持素材自动识别与三组色彩转换。
 
 ## English
+
+### 5.0.5
+
+- Bundled Windows and macOS editions default to the included FFmpeg and ffprobe. Tool settings allow custom paths and switching back to the bundled tools in one click. External editions can automatically discover installed tools.
 
 ### 5.0.4
 

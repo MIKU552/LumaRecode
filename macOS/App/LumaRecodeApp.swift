@@ -72,12 +72,30 @@ private struct ToolSettings: View {
     @AppStorage("ffprobe") private var ffprobe = ""
 
     var body: some View {
+        let bundled = MediaTools.hasBundledTools
         Form {
             row("FFmpeg", path: $ffmpeg)
             row("ffprobe", path: $ffprobe)
-            Text("Leave the paths blank to use the tools found in PATH or Homebrew.")
-                .font(.footnote)
-                .foregroundStyle(.secondary)
+            Button {
+                ffmpeg = ""
+                ffprobe = ""
+            } label: {
+                if bundled {
+                    Text("Use bundled FFmpeg")
+                } else {
+                    Text("Restore automatic detection")
+                }
+            }
+            .disabled(ffmpeg.isEmpty && ffprobe.isEmpty)
+            Group {
+                if bundled {
+                    Text("Leave the paths blank to use the bundled FFmpeg and ffprobe.")
+                } else {
+                    Text("Leave the paths blank to use the tools found in PATH or Homebrew.")
+                }
+            }
+            .font(.footnote)
+            .foregroundStyle(.secondary)
         }
         .padding(20)
         .frame(width: 520)

@@ -1,5 +1,6 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using VideoConverter.Core;
 using Windows.Storage.Pickers;
 
 namespace VideoConverter;
@@ -15,10 +16,28 @@ public sealed partial class MainWindow
 
         dialogOpen = true;
         var panel = new StackPanel { Spacing = 16, MinWidth = 460 };
-        panel.Children.Add(new TextBlock { Text = L.T("自动查找 PATH，也可以选择自己的 FFmpeg 和 ffprobe。"), TextWrapping = TextWrapping.Wrap });
+        var automatic = await Task.Run(() => new MediaTools(ProcessRunner.FindTool("ffmpeg"), ProcessRunner.FindTool("ffprobe")));
+        var bundled = new MediaTools(ProcessRunner.FindBundledMediaTool("ffmpeg"), ProcessRunner.FindBundledMediaTool("ffprobe"));
+        bool hasBundle = bundled.Ffmpeg.Length > 0 && bundled.Ffprobe.Length > 0;
+        if (closing)
+        {
+            dialogOpen = false;
+            return;
+        }
+
+        panel.Children.Add(new TextBlock
+        {
+            Text = L.T(hasBundle ? "留空时使用内置 FFmpeg 和 ffprobe。也可以指定自己的工具。"
+                : "留空时从 PATH 自动查找。也可以指定自己的 FFmpeg 和 ffprobe。"),
+            TextWrapping = TextWrapping.Wrap
+        });
         var fields = new Dictionary<string, TextBox>();
-        var toolFields = new List<(string name, string value)> { ("ffmpeg", ffmpeg), ("ffprobe", ffprobe) };
-        foreach (var (name, value) in toolFields)
+        var toolFields = new[]
+        {
+            ("ffmpeg", settings.Ffmpeg, automatic.Ffmpeg, bundled.Ffmpeg),
+            ("ffprobe", settings.Ffprobe, automatic.Ffprobe, bundled.Ffprobe)
+        };
+        foreach (var (name, saved, detected, bundledPath) in toolFields)
         {
             var grid = new Grid { ColumnSpacing = 8 };
             grid.ColumnDefinitions.Add(new ColumnDefinition());
@@ -26,7 +45,8 @@ public sealed partial class MainWindow
             var box = new TextBox
             {
                 Header = name + ".exe",
-                Text = value,
+                Text = File.Exists(saved) && !string.Equals(saved, bundledPath, StringComparison.OrdinalIgnoreCase) ? saved : "",
+                PlaceholderText = detected,
                 MinWidth = 340,
                 IsSpellCheckEnabled = false,
                 IsTextPredictionEnabled = false
@@ -57,6 +77,8 @@ public sealed partial class MainWindow
                 }
             };
         }
+        var reset = new Button { Content = L.T(hasBundle ? "使用内置 FFmpeg" : "恢复自动检测") };
+        panel.Children.Add(reset);
         var notice = new InfoBar { IsClosable = false, Severity = InfoBarSeverity.Error, IsOpen = false };
         panel.Children.Add(notice);
         var dialog = UiTypography.Prepare(new ContentDialog { Title = L.T("工具路径"), Content = panel, PrimaryButtonText = L.T("检测并保存"), CloseButtonText = L.T("取消"), XamlRoot = root.XamlRoot, RequestedTheme = root.RequestedTheme });
@@ -64,28 +86,66 @@ public sealed partial class MainWindow
         {
             dialog.SecondaryButtonText = L.T("重新检测硬件编码器");
         }
+        bool savedPaths = false;
+        bool checking = false;
+        dialog.Closing += (_, e) => e.Cancel = checking;
         dialog.PrimaryButtonClick += async (_, e) =>
         {
             var deferral = e.GetDeferral();
-            dialog.IsPrimaryButtonEnabled = false;
             try
             {
-                foreach (var (name, box) in fields)
+                e.Cancel = !await SavePathsAsync(new(fields["ffmpeg"].Text.Trim('"', ' '),
+                    fields["ffprobe"].Text.Trim('"', ' ')));
+            }
+            finally { deferral.Complete(); }
+        };
+        reset.Click += async (_, _) =>
+        {
+            if (await SavePathsAsync(new("", "")))
+            {
+                dialog.Hide();
+            }
+        };
+
+        async Task<bool> SavePathsAsync(MediaTools selected)
+        {
+            checking = true;
+            dialog.IsPrimaryButtonEnabled = dialog.IsSecondaryButtonEnabled = reset.IsEnabled = false;
+            var previous = (settings.Ffmpeg, settings.Ffprobe);
+            try
+            {
+                var encoder = selected.Ffmpeg.Length > 0 ? selected.Ffmpeg : automatic.Ffmpeg;
+                var probe = selected.Ffprobe.Length > 0 ? selected.Ffprobe : automatic.Ffprobe;
+                await ConversionClient.CheckToolAsync(encoder, "ffmpeg");
+                await ConversionClient.CheckToolAsync(probe, "ffprobe");
+                if (closing)
                 {
-                    await ConversionClient.CheckToolAsync(box.Text.Trim('"', ' '), name);
+                    return false;
                 }
 
-                ffmpeg = fields["ffmpeg"].Text.Trim('"', ' ');
-                ffprobe = fields["ffprobe"].Text.Trim('"', ' ');
-                hardwareProbeTools = null;
-                settings.Ffmpeg = ffmpeg;
-                settings.Ffprobe = ffprobe;
+                settings.Ffmpeg = selected.Ffmpeg;
+                settings.Ffprobe = selected.Ffprobe;
                 settings.Save();
-
+                ffmpeg = encoder;
+                ffprobe = probe;
+                hardwareProbeTools = null;
+                savedPaths = true;
+                return true;
             }
-            catch (Exception error) { e.Cancel = true; notice.Message = L.T(error.Message); notice.IsOpen = true; }
-            finally { dialog.IsPrimaryButtonEnabled = true; deferral.Complete(); }
-        };
+            catch (Exception error)
+            {
+                (settings.Ffmpeg, settings.Ffprobe) = previous;
+                notice.Message = L.T(error.Message);
+                notice.IsOpen = true;
+                return false;
+            }
+            finally
+            {
+                checking = false;
+                dialog.IsPrimaryButtonEnabled = dialog.IsSecondaryButtonEnabled = reset.IsEnabled = true;
+            }
+        }
+
         ContentDialogResult result;
         try
         {
@@ -113,7 +173,7 @@ public sealed partial class MainWindow
             }
             return;
         }
-        if (!closing && sourceMedia is not null && result == ContentDialogResult.Primary)
+        if (!closing && sourceMedia is not null && savedPaths)
         {
             // Decoder support and format descriptors belong to the selected
             // tool build. Re-inspect rather than retaining the old snapshot.

@@ -145,14 +145,11 @@ public static class ProcessRunner
             return Path.GetFullPath(saved);
         }
 
-        var executable = OperatingSystem.IsWindows() && !name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) ? name + ".exe" : name;
-        if (OperatingSystem.IsWindows() && executable is "ffmpeg.exe" or "ffprobe.exe")
+        var executable = ExecutableName(name);
+        var bundled = FindBundledMediaTool(executable);
+        if (bundled.Length > 0)
         {
-            var bundled = Path.Combine(AppContext.BaseDirectory, "Tools", "FFmpeg", "bin", executable);
-            if (File.Exists(bundled))
-            {
-                return bundled;
-            }
+            return bundled;
         }
         foreach (var folder in (Environment.GetEnvironmentVariable("PATH") ?? "").Split(Path.PathSeparator))
         {
@@ -172,6 +169,21 @@ public static class ProcessRunner
         }
         return "";
     }
+
+    public static string FindBundledMediaTool(string name)
+    {
+        var executable = ExecutableName(name);
+        if (!OperatingSystem.IsWindows() || executable is not ("ffmpeg.exe" or "ffprobe.exe"))
+        {
+            return "";
+        }
+
+        var path = Path.Combine(AppContext.BaseDirectory, "Tools", "FFmpeg", "bin", executable);
+        return File.Exists(path) ? path : "";
+    }
+
+    private static string ExecutableName(string name) =>
+        OperatingSystem.IsWindows() && !name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) ? name + ".exe" : name;
 
     /// <summary>Compares file identities through the shared cross-platform filesystem implementation.</summary>
     public static bool SameFile(string left, string right)

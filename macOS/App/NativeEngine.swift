@@ -416,11 +416,25 @@ struct MediaTools: Sendable {
         return Signature(ffmpeg: ffmpeg, ffprobe: ffprobe, encoderIdentity: encoderIdentity, probeIdentity: probeIdentity)
     }
 
+    private static var bundledDirectory: URL? {
+        Bundle.main.resourceURL?.appendingPathComponent("FFmpeg/bin", isDirectory: true)
+    }
+
+    static var hasBundledTools: Bool {
+        guard let bundledDirectory else { return false }
+        return ["ffmpeg", "ffprobe"].allSatisfy { executable(bundledDirectory.appendingPathComponent($0)) }
+    }
+
+    private static func executable(_ url: URL) -> Bool {
+        FileManager.default.isExecutableFile(atPath: url.path) &&
+            (try? url.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == false
+    }
+
     static func discover(ffmpeg: String? = nil, ffprobe: String? = nil, requireEncoder: Bool = true) throws -> MediaTools {
         let environment = ProcessInfo.processInfo.environment
         let systemPaths = ["/opt/homebrew/opt/ffmpeg-full/bin", "/opt/homebrew/bin", "/usr/local/bin", "/usr/bin"]
         let entries = (environment["PATH"] ?? "").split(separator: ":").map(String.init)
-        let bundled = Bundle.main.resourceURL?.appendingPathComponent("FFmpeg/bin", isDirectory: true).path
+        let bundled = bundledDirectory?.path
         let paths = ([bundled].compactMap { $0 } + entries + systemPaths).filter { $0.hasPrefix("/") }
 
         func find(_ name: String, _ selected: String?) throws -> URL {
@@ -429,8 +443,7 @@ struct MediaTools: Sendable {
                 ?? paths.map { URL(fileURLWithPath: $0, isDirectory: true).appendingPathComponent(name).path }
             for path in candidates {
                 let url = URL(fileURLWithPath: path).standardizedFileURL
-                if FileManager.default.isExecutableFile(atPath: url.path),
-                   (try? url.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == false {
+                if executable(url) {
                     return url
                 }
             }
